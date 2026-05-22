@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>8ball</title>
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css"
+  />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body data-state="main">
+  <main class="screen">
+    <!-- Navigation -->
+    <header class="nav">
+      <button type="button" class="nav__icon-btn" aria-label="뒤로">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+      <div class="nav__title">
+        <span class="nav__emoji" aria-hidden="true">🎱</span>
+        <span>8ball</span>
+      </div>
+      <button type="button" class="nav__icon-btn" aria-label="닫기">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </header>
+
+    <!-- Ball stage -->
+    <section class="stage">
+      <div class="bg-glow" aria-hidden="true"></div>
+      <div class="ball" id="ball" role="button" tabindex="0" aria-label="매직 8볼">
+        <div class="ball__inner" id="ballInner">
+          <span class="ball__eight">8</span>
+          <span class="ball__answer" id="answerText"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Question input -->
+    <section class="input-area">
+      <input
+        id="questionInput"
+        type="text"
+        placeholder="질문 입력"
+        autocomplete="off"
+        spellcheck="false"
+      />
+    </section>
+
+    <!-- Bottom CTA -->
+    <footer class="cta">
+      <button type="button" class="cta__button" id="askBtn">질문하기</button>
+      <div class="home-indicator" aria-hidden="true"></div>
+    </footer>
+  </main>
+
+  <script src="assets/answers.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
