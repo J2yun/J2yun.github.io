@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>센다이 여행 v2</title>
+<meta name="claude:search" content="센다이 2박 3일 여행에 금요일 연차를 낼 만한지 먼저 답하고, 3일 동안의 즐거움을 선 그래프로 보여주고, 계획의 사실 확인 결과와 고친 일정표를 정리한 페이지. 바뀐 일정은 원래 값과 나란히 표시한다. 여행 검토 요약, 시간표, 체크리스트.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* layout: 개발자용 넓은 단일 칼럼(960px), 결론 → 즐거움 그래프 → 사실 확인 표 → 고친 일정표 → 체크리스트 */
+:root{color-scheme:light dark;--bg:#f5f6f8;--surface:#fff;--fg:#1c2029;--muted:#5e6675;--line:#d8dce3;--accent:#2f5fd0;--bad:#c8372d;--good:#1f8a5b;--warn:#a66a00;--code-bg:#eef1f5}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12151b;--surface:#1a1e26;--fg:#e6e9ef;--muted:#9aa3b2;--line:#2c323d;--accent:#7ea2ff;--bad:#ff7b70;--good:#5fd39b;--warn:#f0b450;--code-bg:#232833}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#12151b;--surface:#1a1e26;--fg:#e6e9ef;--muted:#9aa3b2;--line:#2c323d;--accent:#7ea2ff;--bad:#ff7b70;--good:#5fd39b;--warn:#f0b450;--code-bg:#232833}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 "IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+main{max-width:960px;margin:0 auto;padding-block:40px 72px;padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right));display:flex;flex-direction:column;gap:40px}
+h1{font-size:28px;line-height:1.3;margin:0 0 6px}
+.lede{color:var(--muted);margin:0}
+h2{font-size:19px;line-height:1.4;margin:0 0 4px;display:flex;gap:10px;align-items:baseline}
+h2 .n{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-weight:500}
+.sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+p{margin:0 0 10px}
+.sm{font-size:14px;color:var(--muted)}
+a{color:var(--accent)}
+.verdict{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--good);border-radius:10px;padding:22px 24px}
+.verdict .big{font-size:26px;font-weight:700;margin:0 0 10px;color:var(--good);line-height:1.3}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px}
+.why div{background:var(--code-bg);border-radius:8px;padding:10px 14px;line-height:1.5}
+.why b{display:block}
+.why span{font-size:14px;color:var(--muted)}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.fig{position:relative;height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.tip{position:absolute;pointer-events:none;background:var(--fg);color:var(--bg);font-size:13px;line-height:1.5;border-radius:6px;padding:6px 10px;max-width:220px;opacity:0;transition:opacity .1s}
+.tip b{display:block}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:12px}
+.two .box b{display:block;margin-bottom:2px}
+.two .box span{font-size:15px;color:var(--muted)}
+.score{display:flex;gap:2px;height:30px;border-radius:8px;overflow:hidden;font-size:14px;font-weight:700;color:#fff;margin-bottom:6px}
+.score div{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-width:64px;padding:0 6px}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);font-size:15px}
+th,td{text-align:left;padding:7px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500;background:var(--code-bg);font-size:14px}
+td.g{vertical-align:middle;text-align:center;background:var(--code-bg);border-right:1px solid var(--line);width:1%;white-space:nowrap}
+td.it{white-space:nowrap;font-weight:500}
+.st{display:inline-block;font-size:13px;font-weight:700;border-radius:10px;padding:0 9px;white-space:nowrap;color:#fff}
+.st.ok{background:var(--good)}.st.fix{background:var(--bad)}.st.mid{background:var(--warn)}
+.re{display:inline-block;font-size:12px;color:var(--accent);border:1px solid var(--accent);border-radius:10px;padding:0 7px;margin-left:6px;white-space:nowrap}
+.day{margin-top:22px}
+.day h3{font-size:16px;margin:0 0 8px;color:var(--muted);font-weight:500}
+.row{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.card{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:8px 12px;border-bottom:1px solid var(--line);line-height:1.5}
+.card:last-child{border-bottom:0}
+.card svg{width:28px;height:28px;display:block}
+.card time{font:13px "IBM Plex Mono",monospace;color:var(--muted);white-space:nowrap;margin-right:6px}
+.card b{font-size:15px;margin-right:6px}
+.card p{display:inline;font-size:14px;margin:0;color:var(--muted)}
+.card.fix{background:color-mix(in srgb,var(--bad) 7%,var(--surface));box-shadow:inset 3px 0 0 var(--bad)}
+.card.fix time{color:var(--bad);font-weight:500}
+.card .tag{display:inline-block;background:var(--bad);color:#fff;font-size:11px;font-weight:700;border-radius:9px;padding:0 6px;margin-right:6px;vertical-align:1px}
+.was{display:block;font-size:13px;color:var(--bad)}
+.was s{color:var(--muted)}
+.checks{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.checks li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);line-height:1.5}
+.checks li:last-child{border-bottom:0}
+.checks li::before{content:"";width:14px;height:14px;margin-top:4px;border:2px solid var(--accent);border-radius:3px}
+.checks b{font-size:15px;margin-right:6px}
+.checks span{color:var(--muted);font-size:14px}
+.nw{white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:4px 6px}
+.chips span{font-size:13px;background:var(--code-bg);border-radius:10px;padding:1px 9px;white-space:nowrap}
+details{margin-top:6px;font-size:14px}
+summary{cursor:pointer;color:var(--accent);min-height:28px}
+.okl{margin:4px 0 0;padding-left:18px;color:var(--muted)}
+.okl li{margin:2px 0}
+.okl b{color:var(--fg);font-weight:500}
+.fit{margin-top:8px;padding:10px 14px;font-size:15px;line-height:1.55}.fit p{margin:0}.fit p+p{margin-top:4px}.fit b{margin-right:6px}
+header{margin-bottom:-18px}
+nav{display:flex;flex-wrap:wrap;align-items:center;margin-top:0;font-size:14px}
+nav a{color:var(--muted);text-decoration:none;padding:4px 0}
+nav a+a::before{content:"";display:inline-block;width:1px;height:11px;background:var(--line);margin:0 10px;vertical-align:-1px}
+nav a:hover,nav a:focus-visible{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;line-height:1.8}
+svg text{font-family:"IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif}
+@media(max-width:600px){main{gap:32px;padding-block:24px 56px}.fig{height:230px}.verdict{padding:14px 16px}.verdict .big{font-size:23px}.day{margin-top:16px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 12px;white-space:normal}.stack td.g{width:auto;display:flex;align-items:center;gap:8px;text-align:left;border-right:0;padding:7px 12px;margin:-8px 0 8px}.stack td.g br{display:none}}
+@media(prefers-reduced-motion:no-preference){.line{stroke-dasharray:2000;stroke-dashoffset:2000;animation:draw 1.2s ease-out forwards}@keyframes draw{to{stroke-dashoffset:0}}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="plane" viewBox="0 0 72 72"><path d="M8 40l24-4 14-20c2-3 7-2 6 2l-6 18 16-2c3 0 3 4 0 5l-16 3 6 18c1 4-4 5-6 2L32 44 8 42z" fill="var(--accent)"/></symbol>
+<symbol id="train" viewBox="0 0 72 72"><rect x="16" y="8" width="40" height="46" rx="10" fill="#4f7fd9"/><rect x="22" y="16" width="28" height="14" rx="3" fill="#dfe8fb"/><circle cx="26" cy="42" r="4" fill="#fff"/><circle cx="46" cy="42" r="4" fill="#fff"/><path d="M24 54l-6 12M48 54l6 12" stroke="var(--muted)" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="bowl" viewBox="0 0 72 72"><path d="M10 34h52c0 15-11 24-26 24S10 49 10 34z" fill="#d9822b"/><path d="M14 34h44" stroke="#f3c77a" stroke-width="4"/><path d="M28 30V10M36 30V8" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="onsen" viewBox="0 0 72 72"><ellipse cx="36" cy="50" rx="28" ry="12" fill="#5aa9d6"/><ellipse cx="36" cy="47" rx="22" ry="7" fill="#8fd0ef"/><path d="M24 34c-5-6 5-9 0-16M36 32c-5-6 5-9 0-16M48 34c-5-6 5-9 0-16" stroke="#d04a3a" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="glass" viewBox="0 0 72 72"><path d="M22 14h28l-4 44H26z" fill="#f2b632"/><path d="M22 14h28l-1 10H23z" fill="#fff8e1"/><path d="M50 24h6c4 0 6 3 6 7v8c0 4-2 7-6 7h-6" stroke="var(--muted)" stroke-width="4" fill="none"/></symbol>
+<symbol id="meat" viewBox="0 0 72 72"><ellipse cx="36" cy="40" rx="26" ry="16" fill="#b5523b"/><path d="M18 32l10 18M30 28l10 20M42 26l10 20" stroke="#6e2a1c" stroke-width="3" stroke-linecap="round"/><rect x="8" y="56" width="56" height="4" rx="2" fill="var(--muted)"/></symbol>
+<symbol id="bus" viewBox="0 0 72 72"><rect x="10" y="14" width="52" height="40" rx="6" fill="#2a9d6a"/><rect x="15" y="20" width="18" height="14" rx="2" fill="#d8f3e6"/><rect x="39" y="20" width="18" height="14" rx="2" fill="#d8f3e6"/><circle cx="22" cy="56" r="6" fill="var(--fg)"/><circle cx="50" cy="56" r="6" fill="var(--fg)"/></symbol>
+<symbol id="statue" viewBox="0 0 72 72"><circle cx="36" cy="14" r="7" fill="#e8e8e8" stroke="var(--muted)" stroke-width="2"/><path d="M26 22h20l6 40H20z" fill="#f4f4f4" stroke="var(--muted)" stroke-width="2"/><rect x="16" y="62" width="40" height="6" rx="2" fill="var(--muted)"/></symbol>
+<symbol id="shop" viewBox="0 0 72 72"><path d="M18 26h36l-3 34H21z" fill="#f2c230"/><path d="M28 26c0-10 16-10 16 0" stroke="var(--fg)" stroke-width="3" fill="none"/><circle cx="36" cy="42" r="6" fill="#2f5fd0"/></symbol>
+<symbol id="lantern" viewBox="0 0 72 72"><path d="M36 6v6" stroke="var(--fg)" stroke-width="3"/><rect x="24" y="12" width="24" height="5" rx="2" fill="var(--fg)"/><ellipse cx="36" cy="38" rx="17" ry="21" fill="#d0372d"/><path d="M20 30h32M19 38h34M20 46h32" stroke="#a52820" stroke-width="2"/><rect x="24" y="58" width="24" height="5" rx="2" fill="var(--fg)"/></symbol>
+<symbol id="bed" viewBox="0 0 72 72"><rect x="8" y="38" width="56" height="14" rx="3" fill="#7b8fc9"/><rect x="12" y="30" width="16" height="10" rx="3" fill="#fff" stroke="var(--muted)"/><path d="M8 28v32M64 40v20" stroke="var(--fg)" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="gorge" viewBox="0 0 72 72"><path d="M4 60L22 18l10 20 8-14 28 36z" fill="#7a8a6a"/><path d="M26 60c4-10 14-10 20 0" fill="#5aa9d6"/><path d="M18 26l4-8 4 8z" fill="#fff"/></symbol>
+<symbol id="kaleido" viewBox="0 0 72 72"><g transform="rotate(-30 36 36)"><rect x="10" y="28" width="44" height="16" rx="4" fill="#9b6bd6"/><rect x="54" y="25" width="8" height="22" rx="3" fill="#6e45a8"/></g><circle cx="20" cy="22" r="5" fill="#f2b632"/><circle cx="14" cy="34" r="4" fill="#d04a3a"/><circle cx="28" cy="14" r="3" fill="#2a9d6a"/></symbol>
+<symbol id="lock" viewBox="0 0 72 72"><rect x="14" y="10" width="44" height="54" rx="4" fill="#c9ced8"/><path d="M14 28h44M14 46h44M36 10v54" stroke="var(--muted)" stroke-width="2"/><circle cx="31" cy="19" r="2" fill="var(--fg)"/><circle cx="31" cy="37" r="2" fill="var(--fg)"/></symbol>
+</defs></svg>
+<main>
+<header>
+<h1>센다이 2박 3일, 한눈에 보기</h1>
+<p class="lede">2027.1.15(금)~17(일)</p>
+<nav><a href="#fun">즐거움</a><a href="#facts">사실 확인</a><a href="#plan">일정표</a><a href="#todo">할 일</a></nav>
+</header>
+
+<section class="verdict">
+<p class="big">금요일 연차, 내세요.</p>
+<div class="why">
+<div><b>금요일이 아니면 못 가요</b><span>비행기가 수·금·일에만 떠요.</span></div>
+<div><b>제일 재밌는 밤이 금요일</b><span>온천 호텔에서 술이 무제한이에요.</span></div>
+<div><b>1인 약 72만 원</b><span>비행기가 절반, 온천 호텔은 밥과 술 포함 15만 원.</span></div>
+</div>
+</section>
+
+<section id="fun">
+<h2><span class="n">1</span>즐거움은 금요일 밤에 가장 높아요</h2>
+<p class="sub">친구 여행 기준으로 Claude가 매긴 점수(5점 만점). 점을 누르면 이유가 나와요.</p>
+<div class="box"><div class="fig" id="fig"><svg id="funsvg" role="img" aria-label="3일 동안의 즐거움 선 그래프. 금요일 밤과 토요일 이자카야가 5점으로 가장 높고, 출발과 귀국이 1점으로 가장 낮다."></svg><div class="tip" id="tip"></div></div></div>
+<div class="box fit"><p><b style="color:var(--good)">딱이에요</b> 온천, 술, 맛집, 밤새 수다를 좋아하면</p><p><b style="color:var(--warn)">아쉬워요</b> 볼거리 많은 관광을 기대하면. 노는 날은 이틀이에요.</p></div>
+</section>
+
+<section id="facts">
+<h2><span class="n">2</span>계획은 거의 맞아요, 토요일만 고치면 돼요</h2>
+<p class="sub">15개를 웹에서 확인했어요. <span class="re" style="margin:0">재확인</span>은 원문을 한 번 더 연 항목이에요.</p>
+<div class="score" role="img" aria-label="15개 중 맞음 10, 고침 4, 애매 1">
+<div style="flex:10;background:var(--good)">맞음 10</div><div style="flex:4;background:var(--bad)">고침 4</div><div style="flex:1.4;background:var(--warn)">애매 1</div>
+</div>
+<div style="overflow-x:auto;margin-top:12px">
+<table class="stack">
+<thead><tr><th>결과</th><th>항목</th><th>내용</th></tr></thead>
+<tbody id="factrows"></tbody>
+</table>
+</div>
+</section>
+
+<section id="plan">
+<h2><span class="n">3</span>고친 일정표</h2>
+<p class="sub">빨간 줄이 바뀐 곳이에요. 원래 값은 취소선으로 남겼어요.</p>
+<div id="days"></div>
+</section>
+
+<section id="todo">
+<h2><span class="n">4</span>출발 전 할 일</h2>
+<p class="sub">위에서부터 급한 순서예요.</p>
+<ul class="checks" id="todos"></ul>
+</section>
+
+<footer>
+2026-12-08 검토. 즐거움 점수와 동선은 Claude 판단, 사실 확인은 Fable과 Claude가 웹 자료로 했어요. 버스 시간표는 2026-12-12(토) 기준이라 1/16 날짜로 다시 조회하세요.<br>
+확인한 원문:
+<a href="https://www.senat.co.jp/fare/sendaiair">센다이공항철도 운임표</a>,
+<a href="https://www.pref.miyagi.jp/soshiki/kurin/daiyakaisei.html">미야기현 운임 개정 공지</a>,
+<a href="https://www.navitime.co.jp/bus/diagram/timelist?departure=00081728&arrival=00144865&line=00033113&date=2026-12-12">NAVITIME 815번</a>,
+<a href="https://www.navitime.co.jp/bus/diagram/timelist?departure=00081728&arrival=00144711&line=00033167&date=2026-12-12">NAVITIME 910번</a>,
+<a href="https://www.navitime.co.jp/bus/diagram/timelist?departure=00144711&arrival=00081728&line=00033167&date=2026-12-12">NAVITIME 대관음→역</a>,
+<a href="https://www.daikannon.com/access.html">대관음 액세스</a>,
+<a href="https://rurubu.jp/andmore/spot/80003281">루루부 겐지</a>,
+<a href="https://kumatabi.blog/genzi/">겐지 방문기</a>,
+<a href="https://www.aeroroutes.com/eng/261026-7c1q27sdj">AeroRoutes</a>.
+자세한 표는 <a href="https://claude.ai/artifact/FNGV5ym55rZZoPEG37q9BF">센다이 플랜A 검토</a>에 있어요.
+</footer>
+</main>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pts=[
+['금','출발',1,'비행기, 입국','아침 6시 반 공항. 이동이라 즐거울 건 없어요.'],
+['금','라멘',3,'라멘 점심','맑은 닭육수 라멘. 맛있지만 줄이 길면 셔틀 시간 때문에 급해요.'],
+['금','협곡',4,'온천 호텔, 협곡 산책','호텔 앞 협곡을 걷고 로비에서 공짜 음료로 쉬어요.'],
+['금','뷔페',5,'저녁 뷔페, 무제한 술','50가지 뷔페에 술이 공짜. 친구들과 건배하며 시작하는 밤.'],
+['금','밤 온천',5,'밤: 온천, 로비, 방','노천탕 세 곳, 로비 보드게임과 마시멜로, 방에서 2차.'],
+['토','노천탕',4,'아침 노천탕, 조식','눈 내린 아침 노천탕은 그 자체로 추억이에요.'],
+['토','규탄',4,'규탄 점심','규탄 원조로 꼽히는 집. 센다이 오면 먹어야 하는 음식.'],
+['토','대관음',3,'대관음','100m 관음상. 크기에 놀라고 단체 사진은 웃기지만 볼거리는 적어요.'],
+['토','이자카야',5,'이자카야 골목','술 한 잔마다 안주가 나오는 노포와 골목 2차, 3차.'],
+['토','돈키',3,'밤 돈키호테, 목욕탕','취한 김에 쇼핑 구경, 숙소 목욕탕에서 마무리.'],
+['일','귀국',1,'공항, 귀국','아침 먹고 바로 공항. 노는 시간은 없어요.']
+].map(([d,s,v,n,t])=>({d,s,v,n,t}));
+const svg=document.getElementById('funsvg'),fig=document.getElementById('fig'),tip=document.getElementById('tip');
+const dname={'금':'금요일','토':'토요일','일':'일요일'};
+const draw=()=>{
+const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+const nr=W<560,L=nr?26:84,R=12,T=nr?60:44,B=nr?48:34,pw=W-L-R,ph=H-T-B,n=pts.length,st=pw/n;
+const x=i=>L+st*(i+.5),y=v=>T+ph-(v-1)/4*ph;
+let h='';const g={};pts.forEach((p,i)=>{g[p.d]=g[p.d]||{a:i};g[p.d].b=i});
+Object.entries(g).forEach(([d,r],k)=>{const x0=L+st*r.a,x1=L+st*(r.b+1);
+if(k!==1)h+=`<rect x="${x0}" y="${T-10}" width="${x1-x0}" height="${ph+20}" fill="var(--code-bg)" opacity=".7"/>`;
+h+=`<text x="${(x0+x1)/2}" y="${nr?T-40:T-18}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--muted)">${nr?d:dname[d]}</text>`});
+[[5,'아주 즐거움'],[3,'그럭저럭'],[1,'지루함']].forEach(([v,l])=>{h+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-dasharray="${v===1?'':'3 4'}"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--muted)">${nr?v:l}</text>`});
+const d=pts.map((p,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(p.v).toFixed(1)}`).join('');
+h+=`<path d="${d}L${x(n-1)},${T+ph}L${x(0)},${T+ph}Z" fill="var(--accent)" opacity=".08"/><path class="line" d="${d}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+pts.forEach((p,i)=>{h+=`<circle cx="${x(i)}" cy="${y(p.v)}" r="${p.v===5?6:5}" fill="${p.v===5?'var(--accent)':'var(--surface)'}" stroke="var(--accent)" stroke-width="2.5"/>`;
+h+=`<text x="${x(i)}" y="${T+ph+(nr&&i%2?40:22)}" text-anchor="middle" font-size="12" fill="var(--muted)">${esc(p.s)}</text>`});
+h+=`<text x="${(x(3)+x(4))/2}" y="${y(5)-(nr?16:14)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">하이라이트</text>`;
+pts.forEach((p,i)=>{h+=`<rect data-i="${i}" x="${x(i)-st/2}" y="${T-10}" width="${st}" height="${ph+20}" fill="transparent" style="cursor:pointer"/>`});
+svg.innerHTML=h;
+svg.onpointermove=svg.onpointerdown=e=>{const i=e.target.dataset&&e.target.dataset.i;if(i==null){tip.style.opacity=0;return}const p=pts[+i];
+tip.innerHTML=`<b>${esc(p.n)} · ${p.v}점</b>${esc(p.t)}`;tip.style.opacity=1;
+tip.style.left=Math.min(Math.max(x(+i)-110,0),W-226)+'px';tip.style.top=(y(p.v)>H/2?y(p.v)-tip.offsetHeight-14:y(p.v)+14)+'px'};
+svg.onpointerleave=()=>tip.style.opacity=0;
+};
+const ro=new ResizeObserver(draw);ro.observe(fig);
+
+const S={ok:'맞음',fix:'고침',mid:'애매'};
+const facts=[
+['fix','대관음 가는 버스',1,'13:30 910번은 토요일에 없어요(12:30 다음이 15:00). 18번 승차장 815번 13:40 → 14:13 도착.'],
+['fix','대관음에서 오는 버스',1,'14:50이 아니라 14:39, 15:09, 16:08 출발. 41분 걸려요.'],
+['fix','공항철도 요금',1,'2026-03-14부터 660엔 → 680엔(IC 672엔).'],
+['fix','버스 요금',0,'450엔이 아니라 460엔. 왕복 20엔 차이.'],
+['mid','이자카야 겐지',1,'예약 불가는 맞아요. 토요일 영업과 오픈 시간(16:30 또는 17:15)은 출처마다 달라요. 문 닫았으면 옆 골목으로.'],
+['ok','비행기',0,'제주항공 2027-01-08 신규 취항, 수·금·일 운항.'],
+['ok','온천 호텔 셔틀',0,'역 14:30, 호텔 10:30, 무료, 1/13까지 예약.'],
+['ok','무료 술',0,'로비 15~22시, 저녁 식당에서도 공짜.'],
+['ok','라멘 카이치',0,'금요일 영업. 쉬는 날은 사이트마다 조금 달라요.'],
+['ok','규탄 우마미타스케',0,'월요일만 쉬고 현금만. 토요일은 줄이 길어요.'],
+['ok','만화경 미술관',0,'9:30~17:00, 입관 16:30까지, 900엔.'],
+['ok','대관음 내부',0,'토요일 15:30까지 입장, 500엔.'],
+['ok','숙소 목욕탕',0,'밤 17~24시. 토요일 사우나는 여탕에만.'],
+['ok','숙박세',0,'1인 1박 300엔, 따로 붙는 현세 없음.'],
+['ok','돈키호테',0,'24시간 영업(2018년 개점 자료 기준).']
+];
+const row=k=>{const g=facts.filter(f=>f[0]===k);return g.map(([,a,r,t],i)=>`<tr>${i?'':`<td class="g" rowspan="${g.length}"><span class="st ${k}">${S[k]}</span><br><span class="sm">${g.length}개</span></td>`}<td class="it">${esc(a)}${r?'<span class="re">재확인</span>':''}</td><td>${esc(t)}</td></tr>`).join('')};
+const okg=facts.filter(f=>f[0]==='ok');
+document.getElementById('factrows').innerHTML=row('fix')+row('mid')+`<tr><td class="g"><span class="st ok">맞음</span><br><span class="sm">${okg.length}개</span></td><td colspan="2"><div class="chips">${okg.map(f=>`<span>${esc(f[1])}</span>`).join('')}</div><details><summary>내용 보기</summary><ul class="okl">${okg.map(f=>`<li><b>${esc(f[1])}</b> ${esc(f[3])}</li>`).join('')}</ul></details></td></tr>`;
+
+const days=[
+['1/15 금 · 도착하고 온천 호텔로',[
+['plane','출발','08:35','인천 T1에 06:30 도착. 2시간 날아가 10:30 센다이공항.'],
+['train','공항철도','11:15','센다이역까지 약 25분, 680엔.','660엔'],
+['lock','코인로커','11:45','셔틀을 역에서 타니까 짐은 역에 둬요.'],
+['bowl','라멘 카이치','12:10','13:30엔 무조건 일어나요. 줄이 길면 역 안 식당으로.'],
+['bus','무료 셔틀','14:30','역 동쪽 출구, 14:15까지 집합. 1/13까지 예약.'],
+['onsen','온천 호텔 체크인','15:10','로비에서 15~22시 술과 음료가 공짜.'],
+['gorge','협곡 산책','15:20','호텔 앞 라이라이쿄. 해 지기(16:40) 전에.'],
+['kaleido','만화경 미술관','16:00','선택. 입관 16:30까지, 900엔.','16:10'],
+['glass','뷔페, 무제한 술','18:00','50가지 뷔페. 붐비면 당일 오전에 시간 예약.'],
+['onsen','밤 온천, 방에서 2차','20:00','노천탕 3곳, 로비 보드게임과 마시멜로.']]],
+['1/16 토 · 센다이 시내',[
+['onsen','아침 노천탕, 조식','07:30','조식 마지막 입장 9:00.'],
+['bus','셔틀로 센다이역','10:30','10:20 로비 집합. 11:30 숙소에 짐 맡기기.'],
+['meat','규탄 우마미타스케','11:50','현금만. 줄이 길면 역 3층 규탄 거리로.'],
+['bus','815번 버스','13:40','18번 승차장. 14:13 南中山・仙台大観音前 도착.','13:30 910번 (14번 승차장)'],
+['statue','대관음','14:15','100m 관음상. 안에 들어가면 500엔.'],
+['bus','돌아오는 버스','15:09','15:50 센다이역 도착. 16:00 체크인.','14:50'],
+['lantern','이자카야 겐지','16:30','오픈 전에 줄 서기. 닫혔거나 만석이면 옆 골목으로.','18:00'],
+['glass','요코초 골목 2차','저녁','가게마다 한두 잔씩. 현금 넉넉히.'],
+['shop','돈키호테','밤','24시간이라 술 마신 뒤에.','15:40'],
+['onsen','숙소 대욕장','~23:30','마지막 입장 23:30.']]],
+['1/17 일 · 귀국',[
+['bed','체크아웃','08:45','편의점에서 아침.','08:00'],
+['train','공항철도','09:00','680엔. 09:30 공항 도착.'],
+['plane','집으로','11:30','14:40 인천 도착.']]]
+];
+document.getElementById('days').innerHTML=days.map(([d,cs])=>`<div class="day"><h3>${esc(d)}</h3><div class="row">${cs.map(([ic,t,tm,x,w])=>`<div class="card${w?' fix':''}"><svg aria-hidden="true"><use href="#${ic}"/></svg><div><time>${esc(tm)}</time><b>${esc(t)}</b>${w?'<span class="tag">고침</span>':''}<p>${esc(x)}</p>${w?`<span class="was">원래: <s>${esc(w)}</s></span>`:''}</div></div>`).join('')}</div></div>`).join('');
+
+const todos=[
+['하나노유 셔틀 예약 (1/13까지)','가는 편 1/15 14:30, 오는 편 1/16 10:30 둘 다. 전화 022-397-3141'],
+['몬테 에르마나 1/16 트윈 잡기','호텔 전체에 트윈 17실뿐. 3~4명이면 2실'],
+['귀국편 위탁수하물 추가','위스키를 사 올 거면'],
+['엔화 현금 준비','규탄 가게, 겐지는 카드 불가'],
+['결항 대비 대체편 알아두기','주 3회 노선이라 결항되면 다음 편이 수요일'],
+['미끄럼 방지 신발','1월 아키우 협곡, 대관음 언덕'],
+['출발 직전 다시 조회','버스 시간표(1/16), 만화경 미술관 휴관, 겐지 영업']
+];
+document.getElementById('todos').innerHTML=todos.map(([a,b])=>`<li><div><b>${esc(a)}</b><span>${esc(b).replace(/(\d{3}-\d{3}-\d{4})/,'<span class="nw">$1</span>')}</span></div></li>`).join('');
+}
+</script>
+</body>
+</html>
