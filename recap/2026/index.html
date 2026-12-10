@@ -1,0 +1,118 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f5f0"><title>우리들의 2026 단톡 회고록</title><style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Gothic+A1:wght@400;500;600;700;800;900&display=swap');
+:root{--paper:#101010;--ink:#f5f5f5;--muted:#a7a7a7;--line:#303030;--accent:#1ed760;--accent-soft:#183322}*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}body{background:#080808;color:var(--ink);font-family:'DM Sans','Gothic A1',sans-serif}button{font:inherit}.shell{height:100dvh;display:grid;grid-template-columns:1fr min(760px,100%) 1fr;align-items:center;overflow:hidden}.stage{grid-column:2;justify-self:center;width:min(430px,calc(46.15dvh - 26px));height:auto;aspect-ratio:9 / 19.5;container-type:inline-size;position:relative;overflow:hidden;background:var(--paper);border:1px solid #343434;border-radius:34px;box-shadow:0 26px 90px #000b}.slides{height:100%;display:flex;transition:transform .5s cubic-bezier(.22,.7,.25,1)}.slide{flex:0 0 100%;height:100%;overflow-y:auto;scrollbar-width:none;padding:76px 28px 72px;position:relative;display:flex;flex-direction:column;justify-content:center;background-color:#101010}.slide::-webkit-scrollbar{display:none}.progress{position:absolute;top:0;left:0;right:0;height:3px;display:flex;gap:2px;z-index:5;background:#252525}.progress i{flex:1;height:3px;background:transparent}.progress i b{display:block;width:0;height:3px;background:var(--accent)}.progress i.done b{width:100%}.navtop{position:absolute;z-index:6;top:18px;left:28px;right:28px;display:flex;justify-content:space-between;font-size:11px;color:var(--muted);letter-spacing:.04em}.kicker{font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:700;color:var(--accent);margin-bottom:26px}h2{font-size:clamp(27px,8.5cqw,37px);line-height:1.12;letter-spacing:-.055em;margin:0;font-weight:800;word-break:keep-all;overflow-wrap:normal}.lede{font-size:15px;line-height:1.65;color:#b4b4b4;margin:17px 0 0;word-break:keep-all;overflow-wrap:normal}.cover{background:radial-gradient(ellipse at 80% 12%,#245a35 0%,transparent 44%),linear-gradient(145deg,#121212 8%,#102318 100%)}.volume:after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;right:-90px;bottom:-80px;background:#1ed7600b;pointer-events:none}.peak-date b{color:var(--accent)}.hour-time{color:var(--accent)}.volume-number{font-size:clamp(62px,20cqw,88px);line-height:.88;font-weight:800;letter-spacing:-.1em;color:var(--accent);margin:34px 0 12px;text-shadow:0 0 44px #1ed76025}.volume-note,.small-stat{border-top:1px solid var(--line);padding-top:14px;margin-top:32px;color:var(--muted);font-size:13px}.peak-date{font-size:54px;letter-spacing:-.08em;margin-top:50px;font-weight:500}.peak-date b{font-weight:900;color:var(--accent)}.peak-count{font-size:20px;font-weight:700;margin-top:9px}.peak-count span{font-size:13px;color:var(--muted);font-weight:500;margin-left:8px}.hour-time{font-size:72px;font-weight:800;letter-spacing:-.08em;color:var(--accent);margin-top:45px}.small-stat b{color:var(--ink);font-size:17px;margin-left:6px}.month-slide{justify-content:flex-start;padding-top:74px}.month-slide h2{font-size:clamp(28px,8cqw,35px);max-width:100%;line-height:1.12}.monthlist{margin-top:23px;border-top:1px solid var(--line)}.monthitem{display:grid;grid-template-columns:74px 1fr;column-gap:16px;border-bottom:1px solid var(--line);padding:15px 0 14px}.monthhead{grid-row:span 3;display:flex;flex-direction:column;gap:5px;padding-top:2px}.monthhead b{font-size:15px}.monthhead span{font-size:10px;color:var(--muted)}.monthitem h4{margin:0;font-size:15px;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:normal}.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.tags span{border:1px solid #343434;border-radius:99px;padding:4px 8px;font-size:10px;color:#d0d0d0;background:#1d1d1d}.monthitem p{margin:7px 0 0;color:#a6a6a6;font-size:12px;line-height:1.55}.side-note{font-size:10px;color:#858585;margin-top:12px}.people-slide{justify-content:flex-start;padding-top:72px}.people-slide h2{font-size:clamp(27px,8.5cqw,37px);line-height:1.12;word-break:keep-all}.people-slide .lede{font-size:13px;margin-top:12px}.profiles{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin-top:21px}.profile{border-top:1px solid var(--line);padding:14px 0 16px}.profile-top{display:flex;justify-content:space-between;color:#888;font-size:9px;letter-spacing:.08em;text-transform:uppercase}.profile h3{font-size:19px;margin:9px 0 1px;letter-spacing:-.04em;word-break:keep-all}.role{font-size:12px;color:var(--accent);font-weight:700}.profile p{font-size:11px;line-height:1.55;color:#aaa;margin:7px 0 0;word-break:keep-all;overflow-wrap:normal}.profile .topics{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}.profile .topics span{font-size:9px;background:#242424;color:#bdbdbd;padding:4px 7px;border-radius:99px}.ending{background:radial-gradient(ellipse at 50% 85%,#184b2b 0%,#101010 63%)}.end-mark{font-size:75px;color:var(--accent);margin:2px 0 26px}.endline{position:absolute;bottom:82px;font-size:12px;color:#999}.controls{position:absolute;z-index:8;bottom:22px;left:28px;right:28px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}.controls button{pointer-events:auto;background:#191919;border:1px solid #383838;color:var(--ink);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:18px}.controls button:hover{border-color:var(--accent);color:var(--accent)}.hint{color:var(--muted);font-size:10px}.tapzones{position:absolute;z-index:4;inset:56px 0 72px;display:grid;grid-template-columns:1fr 1fr}.tapzones button{border:0;background:transparent}.tapzones button:first-child{cursor:w-resize}.tapzones button:last-child{cursor:e-resize}@media(max-width:600px){.shell{display:block;height:100dvh}.stage{grid-column:auto;justify-self:stretch;width:100vw;height:100dvh;max-height:none;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none}.slide{padding:72px 24px 68px}.month-slide{padding-top:70px;padding-bottom:68px}.month-slide h2{font-size:30px}.monthitem{grid-template-columns:60px 1fr;gap:10px;padding:12px 0}.monthitem p{font-size:11px}.people-slide{padding-top:68px;padding-bottom:65px}.profiles{gap:0 14px;margin-top:15px}.profile{padding:11px 0 12px}.profile h3{font-size:17px}.profile p{font-size:10px}.profile .topics span{font-size:8px}.controls{bottom:13px;left:17px;right:17px}.controls button{width:38px;height:38px}.tapzones{bottom:59px}.hint{font-size:9px}}
+@media(max-height:700px) and (min-width:601px){.slide{padding-top:62px;padding-bottom:61px}.month-slide,.people-slide{padding-top:70px}.monthitem{padding:9px 0}.monthitem p{margin-top:4px}.profiles{margin-top:12px}.profile{padding:9px 0}.profile p{margin-top:4px}.profile .topics{margin-top:5px}}
+@media(prefers-reduced-motion:reduce){.slides{transition:none}}
+
+.monthly-stats{justify-content:center}.monthly-stats h2{font-size:clamp(27px,8cqw,35px);line-height:1.12}.monthly-stats .lede{font-size:12px;margin-top:10px}.monthly-stats .kicker{margin-bottom:14px}.month-chart{margin-top:18px}.chartrow{display:grid;grid-template-columns:34px 1fr 49px;align-items:center;gap:10px;margin:6px 0;font-size:11px;color:#aaa}.chartrow .charttrack{height:10px;background:#292929;border-radius:8px;overflow:hidden}.chartrow i{display:block;height:100%;width:var(--w);background:#555;border-radius:8px}.chartrow:nth-child(5) i{background:#1ed760}.chartrow b{text-align:right;color:#e8e8e8;font-variant-numeric:tabular-nums;font-size:11px}.chart-summary{display:flex;gap:18px;border-top:1px solid #303030;padding-top:10px;margin-top:10px;margin-bottom:45px;color:#999;font-size:11px}.chart-summary b{color:#f5f5f5;margin-left:4px}.monthhead span{font-size:11px;color:#c3c3c3}.month-slide .monthlist{margin-top:18px}.month-slide .monthitem{padding:11px 0}.monthly-stats .chart-summary{flex-wrap:wrap;gap:8px 20px}.monthitem .monthhead b{color:#fff}.monthitem{grid-template-columns:74px 1fr}.profile .msgcount{color:#bdbdbd}
+@media(max-width:600px){.monthly-stats{padding-top:83px;padding-bottom:80px}.month-chart{margin-top:21px}.chartrow{margin:8px 0}.chart-summary{margin-top:14px;padding-top:12px}}
+
+
+.chart-cutoff{display:block;font-size:9px;color:#b4b4b4;white-space:nowrap}
+.catchphrase h2{color:var(--accent);font-size:clamp(25px,8.5cqw,39px)}
+.catch-number{font-size:clamp(58px,24cqw,100px);line-height:1.05;font-weight:850;letter-spacing:-.07em;margin-top:20px}
+.catch-number small{font-size:.34em;letter-spacing:0;margin-left:.25em}
+
+.slide.catchphrase{padding:0;overflow:hidden;display:block}
+.catch-body{position:absolute;inset:50px 0 68px;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;padding:12px clamp(18px,7cqw,28px);scrollbar-width:thin}
+.catch-body:focus-visible{outline:1px solid var(--accent);outline-offset:-3px}
+.catch-content{margin-block:auto;min-width:0;word-break:keep-all}
+.catch-content .kicker{margin-bottom:10px}
+.catch-content .catch-number{font-size:clamp(46px,19cqw,78px);margin-top:8px}
+.catch-content .lede{font-size:13px;margin-top:6px}
+.catch-content h3{font-size:14px;margin:16px 0 5px}
+.catch-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+.catch-list li{display:flex;align-items:baseline;justify-content:space-between;gap:4px;padding:6px 0;border-top:1px solid var(--line);font-size:12px}
+.catch-list b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.catch-note{font-size:10px;line-height:1.6;color:var(--muted);margin:8px 0 0}
+@container (max-width:280px){
+  .catch-list{grid-template-columns:1fr}
+}
+.stage:has(.catchphrase.is-current,.fall.is-current) .tapzones{display:none}
+
+.slide.cover{display:block;padding:0;overflow:hidden}
+.cover-content{
+  position:absolute;
+  inset:52px 0 68px;
+  display:flex;
+  flex-direction:column;
+  padding:12px clamp(12px,7cqw,28px) 8px;
+  overflow:auto;
+}
+.cover-main{margin-block:auto;padding-block:12px 20px}
+.cover .kicker{margin-bottom:18px}
+.cover-title{
+  margin:0;
+  font-size:min(14.5cqw,62px);
+  line-height:1.04;
+  font-weight:900;
+  letter-spacing:-.065em;
+}
+.cover-title span{display:block;white-space:nowrap}
+.cover .lede{font-size:clamp(13px,4.2cqw,18px);margin-top:16px}
+.cover-bottom{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  column-gap:12px;
+  row-gap:4px;
+  color:#adadad;
+  font-size:11px;
+  word-break:keep-all;
+}
+.cover-bottom span:last-child{white-space:nowrap}
+.market-season .tags{margin-top:18px}
+.market-season .small-stat{line-height:1.9}
+
+.slide.fall{height:calc(100% - 68px);padding-bottom:12px;scrollbar-width:thin}
+.fall .monthlist{margin-top:12px}
+.fall .monthitem{padding:8px 0}
+.fall .tags{margin-top:4px}
+.fall .monthitem p{margin-top:4px}
+</style></head><body><main class="shell"><div class="stage"><div class="progress" id="progress"></div><div class="navtop"><span>우리들의 단톡 회고록</span><span id="counter"></span></div><div class="slides" id="slides"><section class="slide cover">
+  <div class="cover-content">
+    <div class="cover-main">
+      <div class="kicker">2026 단톡 리캡</div>
+      <h1 class="cover-title"><span>우리들의</span><span>단톡 회고록</span></h1>
+      <p class="lede">올해도 조용할 날이 없었다.</p>
+    </div>
+    <div class="cover-bottom"><span>집나간 소한민의 유쾌한 반란</span><span>1.1–12.10</span></div>
+  </div>
+</section>
+<section class="slide volume"><div class="kicker">THE YEAR, IN MESSAGES</div><h2>말풍선이<br>꽤 많이 쌓였습니다.</h2><div class="volume-number">25,525</div><p class="lede">개의 메시지, 8명의 친구,<br>대화가 오간 322일.</p><div class="volume-note">사진·이모티콘 포함 · 봇/서비스 계정 제외</div></section>
+<section class="slide monthly-stats"><div class="kicker">THE YEAR, MONTH BY MONTH</div><h2>달마다 달랐던<br>단톡의 볼륨.</h2><p class="lede">월별 메시지 수를 한눈에 비교해요. 가장 활발한 달은 초록색으로 표시했어요.</p><div class="month-chart"><div class="chartrow"><span>1월</span><div class="charttrack"><i style="width:58.4%"></i></div><b>1,784</b></div><div class="chartrow"><span>2월</span><div class="charttrack"><i style="width:71.2%"></i></div><b>2,177</b></div><div class="chartrow"><span>3월</span><div class="charttrack"><i style="width:85.5%"></i></div><b>2,613</b></div><div class="chartrow"><span>4월</span><div class="charttrack"><i style="width:75.6%"></i></div><b>2,311</b></div><div class="chartrow"><span>5월</span><div class="charttrack"><i style="width:100.0%"></i></div><b>3,056</b></div><div class="chartrow"><span>6월</span><div class="charttrack"><i style="width:38.7%"></i></div><b>1,184</b></div><div class="chartrow"><span>7월</span><div class="charttrack"><i style="width:61.4%"></i></div><b>1,876</b></div><div class="chartrow"><span>8월</span><div class="charttrack"><i style="width:54.0%"></i></div><b>1,649</b></div><div class="chartrow"><span>9월</span><div class="charttrack"><i style="width:61.5%"></i></div><b>1,879</b></div><div class="chartrow"><span>10월</span><div class="charttrack"><i style="width:92.6%"></i></div><b>2,831</b></div><div class="chartrow"><span>11월</span><div class="charttrack"><i style="width:89.7%"></i></div><b>2,742</b></div><div class="chartrow"><span>12월<small class="chart-cutoff">10일까지</small></span><div class="charttrack"><i style="width:46.6%"></i></div><b>1,423</b></div></div><div class="chart-summary"><span>12개 월 집계 평균 <b>2,127</b></span><span>최다 <b>5월 · 3,056</b></span></div></section>
+<section class="slide peak"><div class="kicker">THE BIGGEST DAY</div><h2>제일 시끌벅적했던 날</h2><div class="peak-date">12월 <b>10</b>일</div><div class="peak-count">428<span>개 메시지</span></div><p class="lede">대화가 한꺼번에 몰린 날.<br>알림을 잠깐 꺼도 됐을지 몰라요.</p></section>
+<section class="slide hour"><div class="kicker">AFTER WORK FREQUENCY</div><h2>우리의 단톡 프라임 타임</h2><div class="hour-time">오후 6시</div><p class="lede">이 시간대 메시지가 가장 많았어요.<br>저녁을 먹었는지부터 물어볼 시간.</p><div class="small-stat">그 시간대 메시지 <b>3,148</b>개</div></section>
+<section class="slide month-slide"><div class="kicker">1–3월</div><h2>스트레칭에서<br>첫 약속까지</h2><div class="monthlist"><div class="monthitem"><div class="monthhead"><b>1월</b><span>1,784개</span></div><h4>몸 관리 모드</h4><div class="tags"><span>근육</span><span>스트레칭</span><span>코어</span></div><p>올해는 일단 몸부터 챙기기. 단톡이 잠깐 헬스 상담소가 됐어요.</p></div><div class="monthitem"><div class="monthhead"><b>2월</b><span>2,177개</span></div><h4>퇴근 후의 안건</h4><div class="tags"><span>저녁</span><span>선물</span><span>시간</span></div><p>퇴근 시각과 저녁 메뉴 사이, 단체 지성이 모였습니다.</p></div><div class="monthitem"><div class="monthhead"><b>3월</b><span>2,613개</span></div><h4>회사 밖에서 만나기</h4><div class="tags"><span>저녁</span><span>회사</span><span>약속</span></div><p>“몇 시에 볼까?”가 슬슬 올해의 고정 안건으로 자리 잡았어요.</p></div></div><div class="side-note">월별 메시지 수와 반복 키워드로 본 그달의 분위기.</div></section>
+<section class="slide market-season">
+  <div class="kicker">4–8월</div>
+  <h2>단톡 증시 시즌</h2>
+  <p class="lede">퇴근 시간 맞추던 방에 증시 코너가 생겼어요. 저녁 메뉴 옆에 반도체와 달러 얘기가 나란히 올라왔죠.</p>
+  <div class="tags"><span>반도체</span><span>실적</span><span>지수</span><span>달러</span></div>
+  <div class="small-stat">다섯 달 동안 오간 메시지 <b>10,076개</b><br>연중 가장 활발했던 5월 <b>3,056개</b></div>
+</section>
+<section class="slide month-slide fall"><div class="kicker">9–12월</div><h2>저녁 약속에서<br>여행 예고까지</h2><div class="monthlist"><div class="monthitem"><div class="monthhead"><b>9월</b><span>1,879개</span></div><h4>다시 모일 핑계 찾기</h4><div class="tags"><span>저녁</span><span>퇴근</span><span>전어</span></div><p>전어 얘기와 함께 저녁 약속이 돌아왔어요.</p></div><div class="monthitem"><div class="monthhead"><b>10월</b><span>2,831개</span></div><h4>저녁 약속 추진위원회</h4><div class="tags"><span>저녁</span><span>이차돌</span><span>시간</span></div><p>메뉴 후보까지 구체화. 이쯤 되면 약속은 거의 성사 단계.</p></div><div class="monthitem"><div class="monthhead"><b>11월</b><span>2,742개</span></div><h4>연말 모임 예열</h4><div class="tags"><span>하이디라오</span><span>시간</span><span>약속</span></div><p>연말 메뉴도 슬슬 등장. 모임 얘기가 달력 앞으로 나왔어요.</p></div><div class="monthitem"><div class="monthhead"><b>12월</b><span>1,423개<br>10일까지</span></div><h4>다음 장면 예고</h4><div class="tags"><span>일본</span><span>여권</span><span>금요일</span></div><p>연말 대화에는 여행 준비의 기운이. 여권도 주인공으로 합류.</p></div></div><div class="side-note">월별 메시지 수와 반복 키워드로 본 그달의 분위기.</div></section>
+<section class="slide catchphrase">
+<div class="catch-body" tabindex="0" aria-label="올해의 유행어와 반복 표현">
+  <div class="catch-content">
+    <div class="kicker">올해의 유행어</div>
+    <h2>코로스박용태</h2>
+    <div class="catch-number">108<small>번</small></div>
+    <p class="lede">11월, 이후성의 말풍선 하나에 이 별명이 108번 들어갔어요.</p>
+    <h3>이 말들도 돌고 돌았어요</h3>
+    <ul class="catch-list">
+    <li><span>주한민 ㅎㅇ</span><b>23번</b></li>
+    <li><span>에바지</span><b>20번</b></li>
+    <li><span>허어어억</span><b>11번</b></li>
+    <li><span>ㄹㅇㅋㅋ</span><b>44번</b></li>
+    <li><span>ㄱㄱ</span><b>116번</b></li>
+    <li><span>ㄷㄷ</span><b>184번</b></li>
+    </ul>
+    <p class="catch-note">각 표현만 보낸 메시지 기준<br>‘ㅋㅋ’처럼 ㅋ만 두 글자 이상 보낸 메시지 <b>855개</b></p>
+  </div>
+</div>
+</section>
+<section class="slide people-slide"><div class="kicker">THE GROUP · 01 / 02</div><h2>이 방을 굴린<br>사람들.</h2><p class="lede">대화 주제에서 뽑은 올해의 역할. 먼저 단톡의 추진 엔진 4명.</p><div class="profiles"><article class="profile"><div class="profile-top"><span class="serial">01</span><span class="msgcount">7,076 messages</span></div><h3>정민근</h3><div class="role">약속의 총괄 프로듀서</div><p>“몇시” 한마디만 보낸 게 11번. 단톡에서 시계 볼 일이 제일 많았을 사람.</p><div class="topics"><span>퇴근</span><span>저녁</span><span>시간 조율</span></div></article><article class="profile"><div class="profile-top"><span class="serial">02</span><span class="msgcount">4,752 messages</span></div><h3>이후성</h3><div class="role">“에바지”와 별명 제조기</div><p>“에바지” 11번. 11월엔 “코로스박용태”를 한 말풍선에 108번 넣었어요.</p><div class="topics"><span>친구 소환</span><span>밈</span><span>사진</span></div></article><article class="profile"><div class="profile-top"><span class="serial">03</span><span class="msgcount">3,330 messages</span></div><h3>국정원</h3><div class="role">“롤할사람” 모집 담당</div><p>“롤할사람” 7번, “예아” 14번. 이 방의 파티 모집과 추임새 담당.</p><div class="topics"><span>저녁</span><span>퇴근</span><span>가능 여부</span></div></article><article class="profile"><div class="profile-top"><span class="serial">04</span><span class="msgcount">2,575 messages</span></div><h3>정지윤</h3><div class="role">약속 레이더</div><p>“ㄱㄱ” 21번. 어디로 갈지 얘기할 땐 네이버지도도 13번 등장.</p><div class="topics"><span>저녁</span><span>장소</span><span>지도 검색</span></div></article></div></section>
+<section class="slide people-slide"><div class="kicker">THE GROUP · 02 / 02</div><h2>그리고 이쪽은<br>이런 재능들.</h2><p class="lede">각자의 관심사가 모여야 비로소 완성되는 우리 방.</p><div class="profiles"><article class="profile"><div class="profile-top"><span class="serial">05</span><span class="msgcount">2,396 messages</span></div><h3>나영채</h3><div class="role">“ㄷㄷ”와 사진 한 장</div><p>“ㄷㄷ”만 보낸 게 34번. ‘사진’으로 표시된 메시지도 99건.</p><div class="topics"><span>현실 토크</span><span>질문</span><span>반응</span></div></article><article class="profile"><div class="profile-top"><span class="serial">06</span><span class="msgcount">2,156 messages</span></div><h3>용태</h3><div class="role">몸 챙김 코치</div><p>스트레칭 얘기도 하고, 놀랄 땐 “허어어억”. 이 버전만 10번.</p><div class="topics"><span>근육</span><span>스트레칭</span><span>운동</span></div></article><article class="profile"><div class="profile-top"><span class="serial">07</span><span class="msgcount">1,836 messages</span></div><h3>소한민</h3><div class="role">단톡 증시 앵커</div><p>“반도체”가 들어간 메시지 81건. 단톡에 시황 코너를 편성했어요.</p><div class="topics"><span>반도체</span><span>지수</span><span>시장 브리핑</span></div></article><article class="profile"><div class="profile-top"><span class="serial">08</span><span class="msgcount">1,404 messages</span></div><h3>양태현</h3><div class="role">검색창을 열어주는 사람</div><p>“샵검색”이 들어간 메시지 11건. 궁금한 게 생기면 바로 검색창부터.</p><div class="topics"><span>샵검색</span><span>질문</span><span>빠른 탐색</span></div></article></div></section>
+<section class="slide ending"><div class="kicker">UNTIL NEXT YEAR</div><div class="end-mark">✳</div><h2>내년 회고록에도<br>다들 출연 확정.</h2><p class="lede">계속 안부를 묻고,<br>메뉴를 고르고, 쓸데없는 얘기도 합시다.</p><div class="endline">2026년의 대화 기록은 여기까지.</div></section></div><div class="tapzones"><button id="prevzone" aria-label="이전 장"></button><button id="nextzone" aria-label="다음 장"></button></div><div class="controls"><button id="prev" aria-label="이전 장">←</button><span class="hint">탭 · 스와이프 · ← →</span><button id="next" aria-label="다음 장">→</button></div></div></main><script>(()=>{const slides=document.getElementById('slides'),progress=document.getElementById('progress'),counter=document.getElementById('counter'),count=slides.children.length;let i=0,x=0;for(let n=0;n<count;n++)progress.insertAdjacentHTML('beforeend','<i><b></b></i>');const bars=[...progress.children];function go(n){i=Math.max(0,Math.min(count-1,n));Array.from(slides.children).forEach((slide,j)=>{slide.classList.toggle('is-current',j===i);slide.inert=j!==i});slides.style.transform=`translateX(-${i*100}%)`;counter.textContent=`${String(i+1).padStart(2,'0')} / ${String(count).padStart(2,'0')}`;bars.forEach((b,j)=>b.classList.toggle('done',j<=i))}const next=()=>go(i+1),prev=()=>go(i-1);['next','nextzone'].forEach(id=>document.getElementById(id).onclick=next);['prev','prevzone'].forEach(id=>document.getElementById(id).onclick=prev);document.addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key)){e.preventDefault();next()}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}});const stage=document.querySelector('.stage');stage.addEventListener('touchstart',e=>x=e.changedTouches[0].screenX,{passive:true});stage.addEventListener('touchend',e=>{let d=e.changedTouches[0].screenX-x;if(Math.abs(d)>45)(d<0?next:prev)()},{passive:true});go(0)})();</script></body></html>
