@@ -74,9 +74,11 @@
 .progress,.progress i{height:5px}
 .controls .playback{
   width:auto;
-  min-width:80px;
-  padding:0 12px;
-  font-size:12px;
+  min-width:44px;
+  padding:0 8px;
+  font-size:17px;
+  display:grid;
+  place-items:center;
   white-space:nowrap;
 }
 </style></head><body><main class="shell"><div class="stage"><div class="progress" id="progress" aria-hidden="true"></div><div class="navtop"><span>우리들의 단톡 회고록</span><span id="counter"></span></div><div class="slides" id="slides"><section class="slide cover">
@@ -124,7 +126,7 @@
 </section>
 <section class="slide people-slide"><div class="kicker">THE GROUP · 01 / 02</div><h2>이 방을 굴린<br>사람들.</h2><p class="lede">대화 주제에서 뽑은 올해의 역할. 먼저 단톡의 추진 엔진 4명.</p><div class="profiles"><article class="profile"><div class="profile-top"><span class="serial">01</span><span class="msgcount">7,076 messages</span></div><h3>정민근</h3><div class="role">약속의 총괄 프로듀서</div><p>“몇시” 한마디만 보낸 게 11번. 단톡에서 시계 볼 일이 제일 많았을 사람.</p><div class="topics"><span>퇴근</span><span>저녁</span><span>시간 조율</span></div></article><article class="profile"><div class="profile-top"><span class="serial">02</span><span class="msgcount">4,752 messages</span></div><h3>이후성</h3><div class="role">“에바지”와 별명 제조기</div><p>“에바지” 11번. 11월엔 “코로스박용태”를 한 말풍선에 108번 넣었어요.</p><div class="topics"><span>친구 소환</span><span>밈</span><span>사진</span></div></article><article class="profile"><div class="profile-top"><span class="serial">03</span><span class="msgcount">3,330 messages</span></div><h3>국정원</h3><div class="role">“롤할사람” 모집 담당</div><p>“롤할사람” 7번, “예아” 14번. 이 방의 파티 모집과 추임새 담당.</p><div class="topics"><span>저녁</span><span>퇴근</span><span>가능 여부</span></div></article><article class="profile"><div class="profile-top"><span class="serial">04</span><span class="msgcount">2,575 messages</span></div><h3>정지윤</h3><div class="role">약속 레이더</div><p>“ㄱㄱ” 21번. 어디로 갈지 얘기할 땐 네이버지도도 13번 등장.</p><div class="topics"><span>저녁</span><span>장소</span><span>지도 검색</span></div></article></div></section>
 <section class="slide people-slide"><div class="kicker">THE GROUP · 02 / 02</div><h2>그리고 이쪽은<br>이런 재능들.</h2><p class="lede">각자의 관심사가 모여야 비로소 완성되는 우리 방.</p><div class="profiles"><article class="profile"><div class="profile-top"><span class="serial">05</span><span class="msgcount">2,396 messages</span></div><h3>나영채</h3><div class="role">“ㄷㄷ”와 사진 한 장</div><p>“ㄷㄷ”만 보낸 게 34번. ‘사진’으로 표시된 메시지도 99건.</p><div class="topics"><span>현실 토크</span><span>질문</span><span>반응</span></div></article><article class="profile"><div class="profile-top"><span class="serial">06</span><span class="msgcount">2,156 messages</span></div><h3>용태</h3><div class="role">몸 챙김 코치</div><p>스트레칭 얘기도 하고, 놀랄 땐 “허어어억”. 이 버전만 10번.</p><div class="topics"><span>근육</span><span>스트레칭</span><span>운동</span></div></article><article class="profile"><div class="profile-top"><span class="serial">07</span><span class="msgcount">1,836 messages</span></div><h3>소한민</h3><div class="role">단톡 증시 앵커</div><p>“반도체”가 들어간 메시지 81건. 단톡에 시황 코너를 편성했어요.</p><div class="topics"><span>반도체</span><span>지수</span><span>시장 브리핑</span></div></article><article class="profile"><div class="profile-top"><span class="serial">08</span><span class="msgcount">1,404 messages</span></div><h3>양태현</h3><div class="role">검색창을 열어주는 사람</div><p>“샵검색”이 들어간 메시지 11건. 궁금한 게 생기면 바로 검색창부터.</p><div class="topics"><span>샵검색</span><span>질문</span><span>빠른 탐색</span></div></article></div></section>
-<section class="slide ending"><div class="kicker">UNTIL NEXT YEAR</div><div class="end-mark">✳</div><h2>내년 회고록에도<br>다들 출연 확정.</h2><p class="lede">계속 안부를 묻고,<br>메뉴를 고르고, 쓸데없는 얘기도 합시다.</p><div class="endline">2026년의 대화 기록은 여기까지.</div></section></div><div class="controls"><button id="prev" aria-label="이전 장">←</button><button class="playback" id="playback" type="button">일시정지</button><button id="next" aria-label="다음 장">→</button></div></div></main><script>
+<section class="slide ending"><div class="kicker">UNTIL NEXT YEAR</div><div class="end-mark">✳</div><h2>내년 회고록에도<br>다들 출연 확정.</h2><p class="lede">계속 안부를 묻고,<br>메뉴를 고르고, 쓸데없는 얘기도 합시다.</p><div class="endline">2026년의 대화 기록은 여기까지.</div></section></div><div class="controls"><button id="prev" aria-label="이전 장">←</button><button class="playback" id="playback" type="button" aria-label="일시정지" title="일시정지"><span aria-hidden="true">⏸️</span></button><button id="next" aria-label="다음 장">→</button></div></div></main><script>
 (() => {
   const stage = document.querySelector('.stage');
   const slides = Array.from(document.getElementById('slides').children);
@@ -132,6 +134,7 @@
   const progress = document.getElementById('progress');
   const counter = document.getElementById('counter');
   const playback = document.getElementById('playback');
+  const playbackIcon = playback.querySelector('span');
   let index = -1;
   let playing = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let elapsed = 0;
@@ -179,8 +182,11 @@
   }
 
   function updatePlayback() {
-    playback.textContent = index === slides.length - 1 ? '다시 보기' :
-      playing ? '일시정지' : '이어서 보기';
+    const atEnd = index === slides.length - 1;
+    const label = atEnd ? '다시 보기' : playing ? '일시정지' : '이어서 보기';
+    playbackIcon.textContent = atEnd ? '🔁' : playing ? '⏸️' : '▶️';
+    playback.setAttribute('aria-label', label);
+    playback.title = label;
   }
 
   function show(page) {
