@@ -87,6 +87,14 @@ pre {
   overflow-wrap:anywhere; word-break:normal; tab-size:2;
 }
 pre code {font-size:inherit}
+.columns-heading {margin:1.15rem 0 .4rem}
+.data-columns {width:100%; border-collapse:collapse; table-layout:fixed; font-size:.9375rem; line-height:1.55}
+.data-columns th,.data-columns td {padding:.58rem .35rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+.data-columns tr > :first-child {width:44%}
+.data-columns thead th {color:var(--muted); border-bottom:1px solid var(--accent)}
+.data-columns tbody th {color:var(--accent); font-weight:700}
+.data-columns code {overflow-wrap:anywhere; word-break:normal}
+.derived {margin:.65rem 0 1rem; font-size:.9375rem}
 .notes {margin-top:1.5rem; color:var(--muted); font-size:.88rem}
 .notes a {display:inline-flex; align-items:center; min-height:44px}
 @media (min-width:42rem) {
@@ -124,6 +132,7 @@ pre code {font-size:inherit}
     <p class="kicker">26-1 기출 기반</p>
     <h1>90분 실전 대비</h1>
     <p class="lead">CSV 하나로 전처리부터 검정과 답안 작성까지 연습합니다. 먼저 직접 풀고, 막힌 단계에서 R 코드나 검산값을 펼쳐보세요.</p>
+    <p><a href="#setup">실습 CSV의 열과 뜻 먼저 보기 →</a></p>
     <ul class="timeline" aria-label="90분 연습 계획">
       <li><a href="#prep"><span>1–5번 · 전처리·기술통계</span><time datetime="PT20M">20분</time></a></li>
       <li><a href="#t-test"><span>6–9번 · t-검정</span><time datetime="PT20M">20분</time></a></li>
@@ -136,7 +145,25 @@ pre code {font-size:inherit}
   <section class="chapter" id="setup" aria-labelledby="setup-title">
       <p class="section-meta">시작 전</p>
       <h2 id="setup-title">전처리부터 검정까지 한 파일로</h2>
-      <p>RStudio에서 실습 CSV가 있는 폴더를 작업 폴더로 잡습니다. 아래 코드는 <code>employee_training.csv</code>를 기준으로 작성했습니다.</p>
+      <p>실습에 쓰는 <code>employee_training.csv</code>는 1,800행과 11열로 구성됩니다. 한 행은 직원 한 명입니다. RStudio에서 이 CSV가 있는 폴더를 작업 폴더로 잡습니다.</p>
+      <h3 class="columns-heading" id="csv-columns">CSV 원본 열 11개</h3>
+      <table class="data-columns" aria-labelledby="csv-columns">
+        <thead><tr><th scope="col">열 이름</th><th scope="col">뜻과 값</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>emp_id</code></th><td>직원 식별번호</td></tr>
+          <tr><th scope="row"><code>career_stage</code></th><td>경력 단계 · early, associate, manager, senior</td></tr>
+          <tr><th scope="row"><code>team_size</code></th><td>소속 팀 인원수</td></tr>
+          <tr><th scope="row"><code>productivity</code></th><td>월평균 생산성 점수 · 0~100점</td></tr>
+          <tr><th scope="row"><code>office_type</code></th><td>근무 형태 · remote(원격), hybrid(혼합), onsite(현장 근무), field(외근)</td></tr>
+          <tr><th scope="row"><code>training</code></th><td>이번 달 역량개발 교육 참여 여부 · 0은 미참여, 1은 참여</td></tr>
+          <tr><th scope="row"><code>engagement_pre</code></th><td>교육 전 업무몰입도 점수</td></tr>
+          <tr><th scope="row"><code>engagement_post</code></th><td>교육 후 업무몰입도 점수 · 참여 직원만 기록</td></tr>
+          <tr><th scope="row"><code>absenteeism</code></th><td>월평균 결근일수</td></tr>
+          <tr><th scope="row"><code>role_level</code></th><td>직무수준 · 1, 2, 3, 4</td></tr>
+          <tr><th scope="row"><code>performance_grade</code></th><td>성과등급 · A, B, C</td></tr>
+        </tbody>
+      </table>
+      <p class="derived"><strong>실습에서 만드는 열</strong> <code>unit_scale</code>은 팀 인원수를 기준으로 나눈 규모이고, <code>training_group</code>은 이원 ANOVA에 쓰는 교육 참여 범주입니다.</p>
       <ol class="steps"><li><strong>불러오기</strong> <code>read_csv()</code>를 쓰고, 문제에서 지정한 <code>career_stage</code>와 <code>office_type</code>을 범주형으로 바꿉니다.</li><li><strong>결측 범위 확인</strong> 교육 후 몰입도는 교육에 참여한 직원만 있습니다. 전체 데이터에서 결측 행을 한꺼번에 지우면 미참여 집단이 사라집니다.</li><li><strong>원자료 유지</strong> 문제에서 요구한 전처리만 적용합니다. 교육 참가자만 보는 문항에서는 별도 객체를 만들어 사용합니다.</li></ol>
       <details class="disclosure"><summary><span class="summary-title">불러오기와 필수 변환</span><span class="action"><span class="closed">R 코드 보기</span><span class="opened">R 코드 접기</span></span></summary><div class="detail-body"><pre><code>library(readr)
 library(dplyr)
