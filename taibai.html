@@ -87,8 +87,10 @@ h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.07em;line-height:1.2;font-wei
 .timeline li{display:grid;grid-template-columns:31px minmax(0,1fr);column-gap:10px;position:relative;padding:11px 0 12px}
 .timeline li:not(:last-child)::before{content:"";position:absolute;left:14px;top:32px;bottom:-11px;width:2px;background:#e5edf8}
 .timeline li+li .item{border-top:1px solid #edf0f4;padding-top:10px;margin-top:-10px}
-.lodging-dot{font-size:10px!important}.dot{position:relative;z-index:1;border:0;background:var(--pale);color:var(--blue);border-radius:50%;width:29px;height:29px;font-size:13px;font-weight:800}
+.dot{position:relative;z-index:1;border:0;background:var(--pale);color:var(--blue);border-radius:50%;width:29px;height:29px;font-size:13px;font-weight:800}
 li.is-active .dot{background:#1762ce;color:white}
+.dot.lodging-dot{display:grid;place-items:center;width:36px;height:24px;margin:2px 0 0 -3px;padding:0;border-radius:7px;background:#344257;color:white;font-size:11px;line-height:1;white-space:nowrap;overflow-wrap:normal}
+li.is-active .dot.lodging-dot{background:#202b3c}
 .item{min-width:0}
 .item .time{font-size:12px;font-weight:750;color:var(--blue);font-variant-numeric:tabular-nums}
 .item h3{margin:1px 0 3px;font-size:17px;letter-spacing:-.025em;line-height:1.4}
