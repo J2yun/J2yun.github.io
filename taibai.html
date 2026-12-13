@@ -65,10 +65,20 @@ h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.07em;line-height:1.2;font-wei
 .plan-head #title{margin-right:2px}
 .jump-map{display:none}
 #food,#routeMap{scroll-margin-top:10px}
+.travel-leg{margin:7px 0 5px;color:#3c526d;font-size:13px;line-height:1.55}
+.travel-leg strong{color:#214c80}
+.rest{margin:10px 0 4px;padding:8px 10px;background:#edf5f1;border-radius:8px}
+.rest strong{font-size:13px;color:#275746}
+.rest p{font-size:13px;color:#38564e}
+.rest a{font-size:12px;margin-top:0;color:#275746}
+.map-parts{display:flex;gap:7px;margin:0 0 10px}
+.map-parts[hidden]{display:none}
+.map-parts button{border:1px solid var(--line);border-radius:8px;background:white;color:var(--sub);min-height:40px;padding:5px 11px;font-size:13px;font-weight:700}
+.map-parts button[aria-pressed=true]{background:var(--pale);color:var(--blue);border-color:#cfdef6}
 .queue-note{font-size:12px;color:var(--muted);margin:0 0 5px;line-height:1.55}
 .pins{pointer-events:none}
 .pin{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;display:grid;place-items:center;width:44px;height:44px;border:0;background:transparent;padding:0;z-index:2}
-.pin[aria-pressed=true]{z-index:3}
+.pin[hidden]{display:none}.pin[aria-pressed=true]{z-index:3}
 .pin b{display:grid;place-items:center;width:30px;height:30px;border:2px solid #fff;border-radius:50%;font-size:13px;line-height:1;color:white;background:var(--blue);box-shadow:0 2px 6px #203c5555}
 .pin[aria-pressed=true] b{width:38px;height:38px;background:#123d73;box-shadow:0 0 0 4px #3182f636,0 2px 7px #26385060}
 .pin span{position:absolute;pointer-events:none;top:36px;left:50%;transform:translateX(-50%);color:#24364c;font-weight:750;font-size:12px;line-height:1.3;white-space:nowrap;background:#ffffffee;padding:2px 5px;border-radius:4px}
@@ -127,6 +137,7 @@ details p{margin:6px 0}details ul{margin:5px 0 8px;padding-left:20px}
 </div>
 <div class="map-panel" id="routeMap">
 <div class="panel-head"><h2>이동 지도</h2><a id="route" target="_blank" rel="noopener">구글 지도에서 경로 ↗</a></div>
+<div class="map-parts" id="mapParts" role="group" aria-label="1월 2일 지도 구간" hidden><button type="button" aria-pressed="true">오전 · 고궁박물원</button><button type="button" aria-pressed="false">오후 · 도심</button></div>
 <div class="map" id="map" aria-label="선택한 날짜의 방문 지점">
 <div id="basemap" class="basemap" aria-hidden="true"></div><canvas id="canvas" aria-hidden="true"></canvas><div class="north" aria-hidden="true">▲<br>북</div><div class="pins" id="pins"></div>
 <div class="map-source"><a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> · <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></div>
@@ -151,16 +162,25 @@ details p{margin:6px 0}details ul{margin:5px 0 8px;padding-left:20px}
 <p class="cash-sources"><a href="https://web.taoyuan-airport.com/floormap">타오위안 공항 층별 지도 ↗</a> · <a href="https://docs.channel.io/travelwallet/ko/articles/5d51ec3d">출금 한도·수수료 ↗</a> · <a href="https://www.xe.com/en-us/currencyconverter/convert/?Amount=1&amp;From=TWD&amp;To=KRW">환율 참고 ↗</a></p>
 </div>
 </section>
+<section class="cash-section" id="airportTransport" aria-labelledby="transportTitle">
+<h2 id="transportTitle">공항에서 숙소까지 · 4명 비교</h2>
+<p class="summary">타오위안 제1터미널(T1) 왕복. 숙소가 타이베이역 앞이라 기본은 공항 MRT로 잡았어요.</p>
+<div class="cash-grid">
+<div><h3>공항 MRT 급행 · 편도 NT$640</h3><p><strong>1인 NT$160 × 4명.</strong> T1 지하 <strong>A12 ↔ A1 타이베이 메인역</strong>을 보라색 급행(直達車)으로 약 35분. 열차 대기와 역 안 도보는 별도. 왕복 4명 <strong>NT$1,280</strong>.</p><p class="cash-sources"><a href="https://www.taoyuan-airport.com/Airport_MRT?lang=en_US">공항 MRT 운임 ↗</a> · <a href="https://travel.tycg.gov.tw/en/traffic/airportmrt">급행 소요 시간 ↗</a></p></div>
+<div><h3>공항 택시 · 편도 약 NT$1,200–1,900</h3><p><strong>T1 1층 입국장 서쪽 12번 문</strong>의 공식 승강장에서 타서 메이어 인 앞에서 내려요. 4명 합계 예산이고 미터·통행료·차종에 따라 달라요. 큰 짐 4개면 승강장에서 짐 공간이 넓은 차량을 요청해요. 갈 때는 호텔에서 T1 출국층으로 호출.</p><p class="cash-sources"><a href="https://web.taoyuan-airport.com/taxi?lang=zh">공식 택시 승강장 ↗</a> · <a href="https://mokaair.com/zh-TW/guides/howto/taoyuan-airport-to-taipei">시내까지 요금 참고 ↗</a></p></div>
+</div>
+<div class="cash-steps"><h3>시내 교통 이용</h3><p><strong>이지카드(悠遊卡) 1인 1장</strong>이 편해요. 공항역이나 시내 MRT역에서 구입하고 충전. MRT는 들어갈 때와 나올 때, 타이베이 시내버스는 탈 때와 내릴 때 각각 찍어요. 택시에 숙소를 보여줄 때는 <strong>美亞商旅，台北市中正區忠孝西路一段50號</strong>.</p><p class="cash-sources"><a href="https://www.easycard.com.tw/en/introduction?id=2">이지카드 충전 ↗</a> · <a href="https://english.dot.gov.taipei/News_Content.aspx?n=12DFD817E03760F3&amp;s=800B99FC8CD0F78B">버스 이용 안내 ↗</a> · <a href="https://web.metro.taipei/QRCode/TaipeiMetroGuides/TaipeiMetroGuide_English.pdf">타이베이 MRT 노선도 ↗</a></p></div>
+</section>
 <section class="secondary" aria-label="여행 참고 정보">
 <details><summary>항공편과 숙소</summary>
-<p><strong>가는 편</strong> · 12/31 08:00 출발. 도착 시각은 확인 중. 타오위안 공항 도착 후 공항 MRT 급행으로 타이베이역 A1 이동.</p>
-<p><strong>오는 편</strong> · 1/3 17:05 타오위안 공항 출발. 항공권에서 터미널 확인. A1에서 급행 탑승 시 T1 약 35분, T2 약 39분.</p>
+<p><strong>가는 편</strong> · 12/31 KE2021 인천 T2 08:00 출발 → 타오위안 T1 09:50 도착.</p>
+<p><strong>오는 편</strong> · 1/3 KE2028 타오위안 T1 17:05 출발 → 인천 T2 20:30 도착. 모두 현지 시각. 캡처에 항공사 문의 필요 표시가 있어 최종 예약 상태는 항공사 안내를 확인해요.</p>
 <p><strong>메이어 인</strong> · 3–5F, No. 50, Sec. 1, Zhongxiao W. Rd., Zhongzheng Dist., Taipei.</p>
 </details>
 <details><summary>비 오는 날과 식사 대안</summary>
 <ul>
 <li>시내에 비가 오면 타이베이역 Q스퀘어 B3 푸드코트와 중산 지하상가를 이용. 츠펑제는 중산역 R9에서 나오는 지상 골목.</li>
-<li>1/2 점심은 중샤오푸싱역 근처 마스터짐 우육면으로 변경 가능. 101을 본 뒤 라오허제 대신 찌아펀 신생점 훠궈를 선택하면 저녁 동선이 시내 쪽으로 바뀜.</li>
+<li>1/2 라오허제 대신 찌아펀 신생점 훠궈를 고르면 밤에 신이구 동쪽까지 가지 않고 중산 쪽에서 일정을 마칠 수 있어요.</li>
 <li>1/3 디화제를 건너뛰면 타이베이역 딤딤섬에서 식사하고 짐을 찾아 공항으로 이동.</li>
 </ul>
 </details>
@@ -170,6 +190,7 @@ details p{margin:6px 0}details ul{margin:5px 0 8px;padding-left:20px}
 <li><a href="https://newtaipei.travel/en/Attractions/Detail/111592">스펀폭포 운영시간</a> · <a href="https://asiaroamer.com/en/taiwan/jiufen-shifen-yehliu/">예스지 방문 후기</a> · <a href="https://www.kkday.com/ko/product/263046-skyline-tea-house-jiufen-new-taipei">해열루 좌석 예약</a> · <a href="https://polle.com/place/5oJoeB/%E5%8D%81%E5%88%86%E6%BA%9C%E5%93%A5%E7%87%92%E7%83%A4%E9%9B%9E%E7%BF%85%E5%8C%85%E9%A3%AF">스펀 닭날개 볶음밥 후기</a> · <a href="https://jiufenoldstreet.com/food">지우펀 먹거리</a></li>
 <li><a href="https://travel.tycg.gov.tw/en/traffic/airportmrt">공항 MRT</a> · <a href="https://web.metro.taipei/QRCode/TaipeiMetroGuides/TaipeiMetroGuide_English.pdf">타이베이 MRT 노선</a> · <a href="https://twac.immigration.gov.tw/">대만 입국신고 TWAC</a></li>
 <li><a href="https://www.instagram.com/reel/Ddyqxk4zrYh/">시먼딩 맛집 릴</a> · <a href="https://www.instagram.com/p/DgC4Mi2H7L7/">융캉제 추천 글</a> · <a href="https://www.instagram.com/p/DgHkF5AEfjF/">Open Smile 후기</a> · <a href="https://guide.michelin.com/en/article/travel/where-to-eat-at-raohe-night-market-taipei">라오허제 먹거리</a> · <a href="https://www.taipeitourism.org/dadaocheng-dihua-street/">디화제 도보 후기</a></li>
+<li><a href="https://www.npm.gov.tw/Articles.aspx?l=2&amp;sno=03009216">고궁박물원 교통</a> · <a href="https://www.npm.gov.tw/Articles.aspx?l=2&amp;sno=03001476">박물관 카페</a> · <a href="https://atis.taipei.gov.tw/aspx/businfomation/presentinfo.aspx?ddlName=281&amp;lang=zh-Hant-TW">281번 버스</a></li>
 <li><a href="https://tossmini-docs.toss.im/tds-mobile/">토스 디자인 시스템 참고</a></li>
 </ul>
 </details>
@@ -180,12 +201,15 @@ details p{margin:6px 0}details ul{margin:5px 0 8px;padding-left:20px}
 const hotel={name:"숙소 · 메이어 인",short:"숙소",lodging:true,query:"Mayer Inn Taipei",xy:[121.5159,25.0461]};
 const locations={
  airport:{name:"타오위안 공항",short:"타오위안 공항",query:"Taiwan Taoyuan International Airport",xy:[121.2328,25.0797]},
- ximen:{name:"시먼딩 · 만년빌딩",short:"시먼딩",query:"Wannian Commercial Building Taipei",xy:[121.5066,25.0437]},
+ temple:{name:"용산사 龍山寺",short:"용산사",query:"Lungshan Temple Taipei",xy:[121.4999,25.0372]},
+ ximen:{name:"시먼딩 · 레인보우 식스",short:"시먼딩",query:"Wannian Commercial Building Taipei",xy:[121.5066,25.0437]},
  plaza:{name:"신이구 · 타이베이 101 카운트다운",short:"101 불꽃",query:"Taipei City Hall Citizens Square",xy:[121.5646,25.0375]},
  yehliu:{name:"예류 지질공원",short:"예류",query:"Yehliu Geopark",xy:[121.68992,25.20529]},
  falls:{name:"스펀폭포",short:"스펀폭포",query:"Shifen Waterfall Visitor Center",xy:[121.7872,25.0490]},
  shifen:{name:"스펀 라오제",short:"스펀",query:"Shifen Old Street",xy:[121.7753,25.04266]},
  jiufen:{name:"지우펀 라오제",short:"지우펀",query:"Jiufen Old Street",xy:[121.8435,25.1088]},
+ museum:{name:"국립고궁박물원 북부원구",short:"고궁박물원",query:"National Palace Museum Taipei Main Building",xy:[121.5485,25.1025]},
+ memorial:{name:"중정기념당 · 자유광장",short:"중정기념당",query:"Chiang Kai-shek Memorial Hall Taipei",xy:[121.5217,25.0352]},
  yongkang:{name:"융캉제 · 동먼",short:"융캉제",query:"L’Atelier Lotus Taipei Yongkang",xy:[121.5297,25.0306]},
  openSmile:{name:"Open Smile · 타이베이 101",short:"신이구",query:"開囍滷肉專賣店 Open Smile Taipei",xy:[121.5658,25.0276]},
  raohe:{name:"라오허제 야시장",short:"라오허제",query:"Raohe Street Night Market Taipei",xy:[121.5776,25.0505]},
@@ -198,57 +222,111 @@ function gmap(type, params){
 }
 const placeMap=query=>gmap("search",{query});
 const directions=(origin,destination,travelmode,waypoints=[])=>gmap("dir",{origin,destination,travelmode,...(waypoints.length?{waypoints:waypoints.join("|")}:{})});
-const {airport,ximen,plaza,yehliu,falls,shifen,jiufen,yongkang,openSmile,raohe,dihua,a1}=locations;
+const {airport,temple,ximen,plaza,yehliu,falls,shifen,jiufen,museum,memorial,yongkang,openSmile,raohe,dihua,a1}=locations;
 const days=[
  {
-  date:"12월 31일 목요일",title:"시먼딩에서 저녁, 101에서 새해",summary:"오전 출발편. 시내 일정은 호텔에 짐을 맡긴 뒤 시작해요.",region:"city", dashed:"",
-  route:directions(ximen.query,plaza.query,"transit"),
+  date:"12월 31일 목요일",title:"용산사·시먼딩, 밤엔 101 불꽃",summary:"09:50 타오위안 T1 도착 · 완화·시먼딩을 묶고 저녁 행사 전 숙소에서 쉬어요.",region:"city",dashed:"",
+  route:directions(ximen.query,plaza.query,"transit"),main:[1,2,3,4],outside:0,
   stops:[
-   stop(airport,"08:00 출발 · 도착 시각 확인 중","타오위안에 도착하면 입국장 ATM에서 4명 현금 NT$12,000부터 준비하고, 공항 MRT 급행으로 타이베이역 A1.",["공항 → 메이어 인",directions(airport.query,hotel.query,"transit")]),
-   stop(hotel,"시내 도착 후","메이어 인에 짐 맡기기. 체크인 전 보관 가능 여부는 호텔에 확인."),
-   stop(ximen,"오후 · 저녁","파란선으로 시먼역 한 정거장. 홍러우를 보고 만년빌딩 지하에서 이른 저녁을 먹어요."),
-   stop(plaza,"19:00 행사 시작 · 00:00 불꽃","시청 앞 카운트다운. 시청역이 붐비면 국부기념관역 또는 융춘역 쪽으로 접근.",["공식 행사·교통","https://2027newyear.travel.taipei/zh-tw/"])
-  ],main:[1,2,3],outside:0,note:"시내에 늦게 도착하면 시먼딩을 줄이고 신이구로 바로 이동. 새벽 귀가를 고려해 다음 날 오전은 숙소 근처에서 보내요."
+   stop(airport,"08:00 인천 T2 출발 · 09:50 타오위안 T1 도착","KE2021. 도착 후 입국장 ATM에서 현금을 준비해요.",["공항 → 메이어 인",directions(airport.query,hotel.query,"transit")]),
+   stop(hotel,"11:30–12:30 전후","입국·짐 찾는 시간에 맞춰 시내 도착. 체크인 전 짐 보관은 호텔에 확인해요."),
+   stop(temple,"13:00–14:00 전후","용산사 경내를 25–35분 보고, 여유가 있으면 완화에서 점심.",["용산사 안내","https://eng.taiwan.net.tw/m1.aspx?id=93&sno=0002090"]),
+   stop(ximen,"14:15–17:30 전후","시먼역 6번 출구 앞 레인보우 식스, 홍러우와 만년빌딩. 이른 저녁을 먹고 쉬는 시간을 남겨요.",["레인보우 식스 지도",placeMap("Rainbow Six Ximen Taipei")]),
+   stop(plaza,"19:00 행사 시작 · 00:00 불꽃","시청 앞 카운트다운. 연말 인파에 맞춰 도착 시각을 조절해요.",["공식 행사·교통","https://2027newyear.travel.taipei/zh-tw/"])
+  ],note:"입국이 늦어지면 완화 점심이나 쇼핑 시간을 줄여요. 자정까지 있을 예정이면 숙소 휴식 시간을 먼저 확보해요."
  },
  {
   date:"1월 1일 금요일",title:"예류·스펀·지우펀 택시투어",summary:"11:00–20:00 예약 일정 · 정차와 이동 시간은 예상 범위",region:"coast",dashed:"숙소 복귀",
-  route:directions(hotel.query,jiufen.query,"driving",[yehliu.query,falls.query,shifen.query]),
+  route:directions(hotel.query,jiufen.query,"driving",[yehliu.query,falls.query,shifen.query]),main:[0,1,2,3,4],returning:true,
   stops:[
    stop(hotel,"11:00 · 픽업","메인역 주변에서 아침을 먹고 11시 픽업. 실제 픽업·하차 지점은 기사님 안내 기준."),
-   stop(yehliu,"12:00 전후","해안 산책과 여왕머리. 스펀이 15시 이후라 점심이 필요하면 예류에서 먼저 먹고 출발해요."),
+   stop(yehliu,"12:00 전후","해안 산책과 여왕머리. 스펀이 15시 이후라 예류에서 일찍 간단히 점심을 먹어요."),
    stop(falls,"14:15 전후","폭포 전망대까지 도보. 겨울에는 16:30 입장 마감이어서 라오제보다 먼저."),
-   stop(shifen,"15:15 전후","스펀역 앞 철길 골목에서 풍등을 날려요."),
-   stop(jiufen,"16:30–18:40 전후","홍등 골목을 둘러보고 지우펀에서 저녁. 해열루는 17:00–17:30대 후보이며 현재 예약 전이에요.",["해열루 식사 메뉴·매장 연락처","https://newtaipei.travel/zh-tw/shop/detail/206790"])
-  ],main:[0,1,2,3,4],returning:true,note:"18:40 전후 지우펀에서 출발해 20:00까지 타이베이 복귀 예정. 연휴 정체에 따라 기사님과 시간을 조정해요."
+   stop(shifen,"15:15 전후","스펀역 앞 철길 골목에서 풍등과 닭날개 간식."),
+   stop(jiufen,"16:30–18:40 전후","홍등 골목과 저녁. 해열루는 17:00–17:30대 후보이며 현재 예약 전이에요.",["해열루 식사 메뉴·매장 연락처","https://newtaipei.travel/zh-tw/shop/detail/206790"])
+  ],note:"18:40 전후 지우펀에서 차를 타고 20:00까지 타이베이 복귀 예정. 정체가 길면 사진 줄이나 스펀 체류를 줄여요."
  },
  {
-  date:"1월 2일 토요일",title:"융캉제에서 라오허제까지",summary:"동먼에서 신이구로 이동하고 쑹산 야시장까지 이어지는 날",region:"city",dashed:"숙소 방향 복귀",
-  route:directions(hotel.query,"Dongmen Station Taipei","transit"),
+  date:"1월 2일 토요일",title:"고궁박물원·중정기념당, 융캉제와 야시장",summary:"고궁 90분, 중정기념당 30분. 101 전망대는 시간이 남을 때 선택.",region:"city",dashed:"숙소 방향 복귀",
+  route:directions(hotel.query,museum.query,"transit"),main:[0,1,2],parts:[[0,1,2],[2,3,4,5]],returning:true,
   stops:[
-   stop(hotel,"08:30–09:00 전후","타이베이 메인역에서 빨간선으로 동먼역."),
-   stop(yongkang,"09:00–11:30","동먼역에서 융캉제 골목을 걸어요. 누가크래커를 먼저 사고, LAI HAO와 간식 가게에 들러요.",["융캉제 도보 경로",directions("Dongmen Station Taipei","Ciao Ciao Scones Yongkang Taipei","walking",[yongkang.query,"Tian Jin Onion Pancake Taipei","LAI HAO Yongkang Taipei"])]),
-   stop(openSmile,"12:00–16:30","동먼에서 빨간선으로 101/세계무역센터역. 점심을 먹고 101 전망대나 송산문창원구로.",["동먼 → 101 MRT",directions("Dongmen Station Taipei","Taipei 101 World Trade Center Station","transit")]),
-   stop(raohe,"17:00 이후","쑹산역·츠유궁 쪽에서 야시장으로 들어가요. 귀가는 초록선 쑹산역 → 베이먼역.",["Open Smile → 라오허제",directions(openSmile.query,raohe.query,"transit")])
-  ],main:[0,1,2,3],returning:true,note:"융캉제에서 대기가 길어지면 간식 가게를 하나만 고르고, 라오허제는 저녁 피크 전에 들어가요."
+   stop(hotel,"08:15–08:30 출발 목표","호텔에서 고궁박물원 북부원구로. 이른 출발이 부담되면 4명이 택시 한 대로 이동해요."),
+   stop(museum,"09:15–10:45 관람 · 11:10 전후 출발","본관 90분. 동선 가까운 전시 위주로 보고, 당일 전시 중인 작품은 공식 안내에서 확인해요.",["박물원 관람·이용시간","https://www.npm.gov.tw/Articles.aspx?l=2&sno=02007001"]),
+   stop(memorial,"11:50–12:20 전후","자유광장과 기념당 외관 위주로 30분. 실내 전시는 시간 여유가 있으면 짧게.",["중정기념당 안내","https://travel.taipei/en/attraction/details/445"]),
+   stop(yongkang,"12:30–15:00 전후","융캉제에서 점심 → 망고빙수 → 간식·소품. 인기점 줄이 길면 한 곳만 기다리는 걸로.",["융캉제 도보 경로",directions("Dongmen Station Taipei","Smoothie House Taipei Yongkang","walking",[yongkang.query,"Tian Jin Onion Pancake Taipei"])]),
+   stop(openSmile,"15:15–16:30 · 선택","101을 낮에 보고 싶으면 잠깐 들러요. 전날 불꽃을 봤거나 융캉제에서 늦어지면 이 구간을 빼고 라오허제로.",["동먼 → 101 MRT",directions("Dongmen Station Taipei","Taipei 101 World Trade Center Station","transit")]),
+   stop(raohe,"17:00 이후","쑹산역·츠유궁 쪽에서 야시장으로. 저녁 먹고 숙소로 돌아와요.",["101 → 라오허제",directions(openSmile.query,raohe.query,"transit")])
+  ],note:"고궁·중정기념당·망고빙수는 유지. 밀리면 101 전망대부터 빼고, 융캉제에선 누가크래커와 전병 중 줄 짧은 곳을 선택해요."
  },
  {
-  date:"1월 3일 일요일",title:"디화제 산책 후 타오위안 공항",summary:"17:05 출발 · 오전에 숙소 주변을 둘러보고 공항으로",region:"close",dashed:"",
-  route:directions(dihua.query,a1.query,"walking",[hotel.query]),
+  date:"1월 3일 일요일",title:"디화제 산책 후 타오위안 T1",summary:"17:05 타오위안 T1 출발 · 오전에 숙소 주변만 가볍게",region:"close",dashed:"",
+  route:directions(dihua.query,a1.query,"walking",[hotel.query]),main:[0,1,2],outside:3,
   stops:[
-   stop(hotel,"09:30 전후","체크아웃. 호텔에 짐을 맡길 수 있으면 디화제에 가볍게 다녀와요."),
-   stop(dihua,"10:00–11:30","하해성황묘와 디화제 차·소품 가게. 키링은 디화제 1단 108호 梁山泊壹零捌."),
-   stop(a1,"12:00–12:30 · 호텔 출발 목표","호텔에서 짐을 찾고 A1로 도보 이동. 공항 급행은 T1 약 35분, T2 약 39분.",["호텔 → A1 도보",directions(hotel.query,a1.query,"walking")]),
-   stop(airport,"14:00 전후 공항 도착 목표 · 17:05 출발","항공권의 출발 터미널 확인. 기념품이나 점심은 공항에 도착한 뒤에도 들를 수 있어요.",["A1 → 타오위안 공항",directions(a1.query,airport.query,"transit")])
-  ],main:[0,1,2],outside:3,note:"디화제와 호텔을 도보로 연결했어요. 가게가 늦게 열거나 비가 오면 Q스퀘어에서 가볍게 먹고 공항으로 이동해요."
+   stop(hotel,"09:30 전후","체크아웃. 호텔에 짐을 맡길 수 있으면 디화제를 가볍게 다녀와요."),
+   stop(dihua,"10:00–11:30","하해성황묘와 디화제 차·소품 가게. 11시쯤 한 번 앉아 쉬고 숙소 쪽으로 돌아와요."),
+   stop(a1,"12:00–12:30 · 호텔 출발 목표","호텔에서 짐을 찾고 A1로 도보 이동. 급행으로 T1까지 약 35분.",["호텔 → A1 도보",directions(hotel.query,a1.query,"walking")]),
+   stop(airport,"14:00 전후 T1 도착 목표 · 17:05 출발","KE2028. 수속 후 식사와 휴식. 인천 T2 20:30 도착.",["A1 → 타오위안 T1",directions(a1.query,"Taiwan Taoyuan International Airport Terminal 1","transit")])
+  ],note:"12:30 호텔 출발을 우선해요. 식당 대기가 길거나 비가 오면 디화제나 식사를 줄이고 공항에서 앉아 쉬어요."
  }
 ];
+
+const travelByDay=[
+ [
+  "공항 MRT 급행 · T1 A12에서 타고 타이베이 메인역 A1 하차. 택시는 T1 1층 12번 문 → 메이어 인.",
+  "도보 · A1에서 시내 MRT 타이베이 메인역·충샤오시루 방면 표지를 따라 숙소로.",
+  "파란선 · 타이베이 메인역 BL12 → 용산사역 BL10, 1번 출구.",
+  "파란선 · 용산사역 BL10 → 시먼역 BL11 한 정거장, 6번 출구가 무지개 도로.",
+  "파란선 · 시먼역 BL11 → 국부기념관역 BL17 또는 융춘역 BL19에서 내려 시청 광장까지 도보. 귀가도 행사 교통 안내에 맞춰 파란선 타이베이 메인역 BL12로."
+ ],
+ [
+  "예약 택시 · 기사님과 확정한 호텔 앞 픽업 지점에서 탑승.",
+  "예약 택시 · 메이어 인 → 예류 지질공원 입구.",
+  "예약 택시 · 예류 → 스펀폭포 방문자센터에서 하차, 전망대까지 도보.",
+  "예약 택시 · 스펀폭포 방문자센터 → 스펀 라오제 입구.",
+  "예약 택시 · 스펀 → 지우펀에서 기사님이 안내하는 하차 지점. 귀가 때 같은 승차 지점에서 차량에 타고 메이어 인 하차."
+ ],
+ [
+  "택시 · 메이어 인 → 고궁박물원 북부원구 본관(故宮博物院 本館).",
+  "대중교통 대안 · 타이베이 메인역 R10 → 스린역 R16 1번 출구. 중정로 정류장에서 紅30 버스 → 고궁박물원 하차.",
+  "택시 · 고궁박물원 본관 → 중정기념당 자유광장. 대중교통은 본관 B1 紅30 → 스린역 → 빨간선 R08 중정기념당역 5번 출구.",
+  "빨간선 · 중정기념당역 R08 → 동먼역 R07 한 정거장, 5번 출구. 광장 쪽에서 융캉제로 바로 걸어도 돼요.",
+  "빨간선 · 동먼역 R07 → 타이베이 101/세계무역센터역 R03 하차.",
+  "택시 · 101 또는 융캉제에서 타고 라오허제 츠유궁 입구 하차. 버스 대안은 시청 MRT 정류장(捷運市政府站)에서 281번 → 松山車站(松山) 하차. 귀가는 초록선 쑹산역 G19 → 베이먼역 G13, 숙소까지 도보."
+ ],
+ [
+  "도보 · 숙소에서 출발. 짐 보관이 어렵다면 역 주변만 둘러봐요.",
+  "도보 · 메이어 인 → 베이먼을 지나 디화제 하해성황묘. 같은 방향으로 숙소 복귀.",
+  "도보 · 메이어 인 → 공항 MRT 타이베이 메인역 A1. 공항 T1 방면 급행 탑승.",
+  "공항 MRT · 제1터미널역 A12에서 내려 T1 출국층. 택시로 가면 호텔 앞에서 타고 T1 출국층에 내려요."
+ ]
+];
+
+const restsByDay=[
+ {
+  1:["도착 후 20–30분","숙소에서 짐 맡기고 역 주변 카페에 앉아요. 날이 좋으면 228평화공원 벤치도 가능.","228 Peace Park Taipei"],
+  3:["17:30 전후 · 30–40분","저녁 뒤 메이어 인에 잠깐 돌아와 쉬거나 시먼딩 실내 카페에 앉았다가 신이구로 이동."]
+ },
+ {
+  1:["12:45 전후 · 25–30분","예류에서 가게 안에 앉아 점심을 먹어요. 사진 줄이 길면 관람을 줄여 점심 시간을 남겨요."],
+  4:["17시대 · 40–50분","해열루에서 앉아 저녁과 전망을 함께 즐겨요. 만석이면 자리가 있는 어묵탕집에서 먼저 쉬어요.","九份海悅樓景觀茶坊"]
+ },
+ {
+  1:["10:45 전후 · 20–25분","고궁 본관 1층 동쪽 Xianjufu Café나 4층 산시탕에서 앉아 쉬어요.","三希堂 國立故宮博物院"],
+  3:["14:00 전후 · 30–40분","망고빙수로 앉아서 쉬는 시간을 잡았어요. 가게에 자리가 없으면 융캉공원 벤치나 실내 카페에서 쉬어요.","Smoothie House Yongkang Taipei"]
+ },
+ {
+  1:["11:00 전후 · 20–30분","디화제 Pallas Cafe에 앉아 쉬어요. 자리가 없거나 추우면 메인역 쪽 Q스퀘어 B3로 돌아와요.","Pallas Cafe Dihua Taipei"]
+ }
+];
+
 // Meals are grouped under the stop where the group can eat them.
 const mealsByDay=[
  {
-  2:[
+  2:[["완화에서 점심","일갑자찬음 一甲子餐飲","동파육 덮밥이나 과바오(찐빵에 돼지고기 조림, 절인 채소, 땅콩가루를 넣은 대만식 샌드위치).","후기 20–60분 · 줄이 길면 시먼딩에서 식사","一甲子餐飲 台北","https://food.timetables.tw/restaurant/ChIJT81rBaipQjQR6Jc9USFITI8/"]],
+  3:[
    ["저녁","진위엔파이구 金園排骨","파이구판은 양념한 돼지갈비를 튀겨 밥과 반찬을 곁들인 한 접시. 구운 닭다리 덮밥도 있어요.","줄 있음 · 후기 15–20분, 연말 일정에는 30분 여유","金園排骨 萬年大樓 台北","https://playtw.i7tou.com/taipei-jinyuan-pork-ribs-wannian-store/"],
-   ["같은 건물 대안","라오산동 老山東牛肉家常麵店","굵은 수타 우육면이나 마장면(참깨장에 비비는 고소한 국수). 진위엔파이구와 같은 만년빌딩 지하예요.","토요일 17시경 후기 약 15분 · 일정에는 20–30분","老山東牛肉家常麵店 台北","https://carina.com.tw/%E3%80%90%E8%80%81%E5%B1%B1%E6%9D%B1%E7%89%9B%E8%82%89%E5%AE%B6%E5%B8%B8%E9%BA%B5%E5%BA%97%E3%80%9170%E5%B9%B4%E5%82%B3%E6%89%BF%E7%B1%B3%E5%85%B6%E6%9E%97%E5%BF%85%E6%AF%94%E7%99%BB%E6%8E%A8/"],
-   ["일찍 도착하면","일갑자찬음 一甲子餐飲","동파육 덮밥이나 과바오(접은 찐빵에 돼지고기 조림, 절인 채소, 땅콩가루를 채운 대만식 샌드위치).","인기점 · 후기 20–60분, 한 시간 이상 사례도 있음","一甲子餐飲 台北","https://food.timetables.tw/restaurant/ChIJT81rBaipQjQR6Jc9USFITI8/"]
+   ["같은 건물 대안","라오산동 老山東牛肉家常麵店","굵은 수타 우육면이나 마장면(참깨장에 비비는 고소한 국수). 진위엔파이구와 같은 만년빌딩 지하예요.","토요일 17시경 후기 약 15분 · 일정에는 20–30분","老山東牛肉家常麵店 台北","https://www.ptt.cc/bbs/Food/M.1739866242.A.DE4.html"]
+
   ]
  },
  {
@@ -262,16 +340,18 @@ const mealsByDay=[
   ]
  },
  {
-  1:[
-   ["오전 간식","천진총좌빙 天津蔥抓餅","파를 넣은 겹겹의 바삭한 전병. 든든하게 먹으려면 달걀을 추가해요.","줄 있음 · 후기 10–15분, 토요일 15–25분 여유","天津蔥抓餅 永康街","https://achu.tw/tianjin-scallion-pancake/"],
+  3:[
+   ["점심","융캉 우육면 永康牛肉麵","간장·향신료로 끓인 홍샤오 우육면. 소고기와 힘줄을 같이 먹으려면 반근반육(半筋半肉).","점심 대기 안내 20–40분 · 30분 넘으면 전병과 주변 식당으로","永康牛肉麵 Taipei","https://www.voykit.com/taipei/eat/yong-kang-beef-noodle"],
+   ["망고빙수·휴식","스무시하우스 思慕昔","망고 맛 눈꽃얼음에 망고와 셔벗을 올려요. 4명이 한두 그릇 나누기. 1월에는 냉동 망고를 쓰거나 재고가 달라질 수 있어요.","정확한 대기 자료는 부족 · 주문·착석에 15–25분 여유","Smoothie House Yongkang Taipei","https://www.taipeitravelgeek.com/best-desserts-in-taipei"],
+   ["간식","천진총좌빙 天津蔥抓餅","파를 넣은 겹겹의 바삭한 전병. 든든하게 먹으려면 달걀을 추가해요.","줄 있음 · 후기 10–15분, 토요일 15–25분 여유","天津蔥抓餅 永康街","https://achu.tw/tianjin-scallion-pancake/"],
    ["간식 겸 선물","라뜰리에루터스 甜滿","파 크래커 사이에 쫀득한 우유 누가를 넣은 대만식 과자. 도착하면 먼저 들러요.","편차 큼 · 후기 5–50분, 일정에는 30–60분 여유","甜滿 L'Atelier Lotus 永康街","https://piknalife.com/latelier-lotus/",["비 오는 날 5분 후기","https://linrenching.net/17278/latelier_lotus_nougat_cookies/"]],
    ["디저트 대안","Ciao Ciao Scones 悄悄好食","겹겹이 바삭한 스콘을 크림과 함께. 융캉공원 근처에서 포장해도 좋아요.","주말 줄 있음 · 시간 후기는 부족, 포장 우선","Ciao Ciao Scones 永康店","https://jefferylifenotes.com/ciao-ciao-scones-yongkang-taipei-guide/"]
   ],
-  2:[
-   ["점심","Open Smile 開囍滷肉專賣店","마라 루러우판은 잘게 썬 돼지고기를 간장에 졸여 얹은 밥에 얼얼한 풍미를 더한 메뉴. 홍샤오로우 덮밥은 간장 양념 고기와 곁들임 반찬이 한 그릇에 나와요.","피크에 줄·품절 가능 · 착석·음식 나오는 시간에 30–45분 여유","開囍滷肉專賣店 Taipei","https://sdareso.com/food/8313/2026%20%E4%BF%A1%E7%BE%A9%E5%8D%80%E7%BE%8E%E9%A3%9F%E6%8E%A8%E8%96%A6%20TOP%2010%EF%BD%9C%E5%BF%85%E6%AF%94%E7%99%BB%E3%80%81%E7%B1%B3%E5%85%B6%E6%9E%97%E8%A9%95%E9%91%91%205%20%E5%AE%B6%EF%BC%8BGoogle%20%E9%AB%98%E8%A9%95%E8%AB%96%E5%9C%A8%E5%9C%B0%E5%90%8D%E5%BA%97%205%20%E5%AE%B6"],
-   ["점심 바꿀 때","마스터짐 우육면 竣師父牛肉麵","트러플 홍샤오는 진한 간장 베이스에 트러플 향을 더한 국수, 칭뚠은 맑은 소고기 국물이에요. 중샤오푸싱으로 들렀다가 101로 가요.","좌석이 적음 · 평일 저녁 후기 약 20분, 4명은 25–40분 여유","竣師父牛肉麵 Taipei","https://tenjo.tw/masterjim/"]
+  4:[
+   ["101 쪽에 들르면","Open Smile 開囍滷肉專賣店","마라 루러우판은 잘게 썬 돼지고기를 간장에 졸여 얹은 밥에 얼얼한 풍미를 더한 메뉴. 홍샤오로우 덮밥은 간장 양념 고기와 곁들임 반찬이 한 그릇에 나와요.","피크에 줄·품절 가능 · 착석·음식 나오는 시간에 30–45분 여유","開囍滷肉專賣店 Taipei","https://sdareso.com/food/8313/2026%20%E4%BF%A1%E7%BE%A9%E5%8D%80%E7%BE%8E%E9%A3%9F%E6%8E%A8%E8%96%A6%20TOP%2010%EF%BD%9C%E5%BF%85%E6%AF%94%E7%99%BB%E3%80%81%E7%B1%B3%E5%85%B6%E6%9E%97%E8%A9%95%E9%91%91%205%20%E5%AE%B6%EF%BC%8BGoogle%20%E9%AB%98%E8%A9%95%E8%AB%96%E5%9C%A8%E5%9C%B0%E5%90%8D%E5%BA%97%205%20%E5%AE%B6"],
+
   ],
-  3:[
+  5:[
    ["야시장 저녁","푸저우 후추빵 福州世祖胡椒餅","후추로 간한 돼지고기와 파를 채워 화덕에 구운 빵. 식사로 먹을 땐 시장 안 약재 돼지갈비탕을 곁들여요.","토요일 17시대 15–30분 여유 · 19시 이후 30분 이상 사례","福州世祖胡椒餅 饒河夜市","https://uptogo.com.tw/%E7%BE%8E%E9%A3%9F/%E9%A5%92%E6%B2%B3%E5%A4%9C%E5%B8%82%E8%83%A1%E6%A4%92%E9%A4%85%E5%B9%BE%E9%BB%9E%E9%96%8B%EF%BC%9F/"],
    ["야시장 대신 저녁","찌아펀 훠궈 신생점 加分100%","우유의 고소함과 마라의 얼얼함이 있는 육수에 각자 고기·채소를 익혀 먹어요. 신생점은 채소·사리 셀프바가 있어요.","온라인 4인 예약 가능 · 현장 대기 시간은 미확인","加分100% 台北新生店","https://giafine100.com/%E5%88%86%E5%BA%97%E8%B3%87%E8%A8%8A/",["신생점 예약", "https://booking.menushop.tw/giafine5"]]
   ]
@@ -289,6 +369,10 @@ const tabs=Array.from(document.querySelectorAll('[role="tab"]'));
 const canvas=el("canvas");
 const context=canvas.getContext("2d");
 let activeDay=0;
+let mapPart=0;
+const mapRoute=day=>day.parts?.[mapPart]??day.main;
+const returnVisible=day=>day.returning&&(!day.parts||mapPart===1);
+const mapPins=day=>returnVisible(day)&&day.parts?[0,...mapRoute(day)]:mapRoute(day);
 let liveMap;
 let liveStyleReady=false;
 let mapCenter=[121.53,25.047];
@@ -349,7 +433,7 @@ function drawMap(){
  canvas.height=Math.round(height*density);
  const ctx=context;
  ctx.setTransform(canvas.width/width,0,0,canvas.height/height,0,0);
- const visible=day.main.map(index=>day.stops[index].xy);
+ const visible=mapPins(day).map(index=>day.stops[index].xy);
  const lons=visible.map(p=>p[0]);
  const lats=visible.map(p=>p[1]);
  const cx=(Math.min(...lons)+Math.max(...lons))/2;
@@ -426,10 +510,10 @@ function drawMap(){
   }
  }
  const points={};
- day.main.forEach(index=>{points[index]=project(day.stops[index].xy);});
- const routePoints=day.main.map(index=>points[index]);
- if(day.returning){
-  const start=routePoints.at(-1),end=routePoints[0];
+ mapPins(day).forEach(index=>{points[index]=project(day.stops[index].xy);});
+ const routePoints=mapRoute(day).map(index=>points[index]);
+ if(returnVisible(day)){
+  const start=routePoints.at(-1),end=points[0];
   const bend=[(start[0]+end[0])/2,(start[1]+end[1])/2+26];
   line([start,bend,end],"#66829e",2,[5,5]);
  }
@@ -450,10 +534,12 @@ function drawMap(){
  line([[width-13-scaleWidth,y],[width-13,y]],"#607584",2);
  ctx.fillStyle="#465a6b";ctx.textAlign="right";ctx.font='11px sans-serif';ctx.fillText(scaleKm===0.5?"500 m":"5 km",width-13,y-5);ctx.textAlign="left";
 
- const moves=[{}, {2:[11,-34],3:[-10,20]}, {}, {0:[12,14],2:[-13,-11]}][activeDay];
- const labelsAbove=[[1],width>440?[2,4]:[2],[],[1,2]][activeDay];
+ const moves=[{2:[-2,12],3:[6,-12]}, {2:[11,-34],3:[-10,20]}, mapPart?{2:[0,9],3:[4,-10]}:{0:[-12,0],2:[12,4]}, {0:[12,14],2:[-13,-11]}][activeDay];
+ const labelsAbove=[[1,3],width>440?[2,4]:[2],mapPart?[3,5]:[1],[1,2]][activeDay];
  for(const pin of el("pins").children){
   const index=Number(pin.dataset.stop);
+  pin.hidden=!points[index];
+  if(pin.hidden)continue;
   const [x,y]=points[index];
   const [dx,dy]=moves[index]||[0,0];
   if(dx||dy)line([[x,y],[x+dx,y+dy]],"#647b9c",1);
@@ -477,8 +563,20 @@ function updateSelection(index){
  }
 }
 
+function renderMapPart(){
+ const day=days[activeDay];
+ el("mapParts").hidden=!day.parts;
+ Array.from(el("mapParts").children).forEach((button,i)=>button.setAttribute("aria-pressed",String(i===mapPart)));
+ el("dashLabel").textContent=day.dashed;
+ el("dashLabel").parentElement.hidden=!returnVisible(day);
+ el("route").href=activeDay===2&&mapPart?directions(memorial.query,raohe.query,"transit"):day.route;
+ el("route").textContent=["시먼딩 → 101 지도 ↗","택시투어 지도 ↗",mapPart?"도심 이동 지도 ↗":"고궁 가는 지도 ↗","오전 도보 지도 ↗"][activeDay];
+ drawMap();
+}
+
 function renderDay(index){
  activeDay=index;
+ mapPart=0;
  const day=days[index];
  tabs.forEach((tab,i)=>{
   tab.setAttribute("aria-selected",String(i===index));
@@ -489,15 +587,11 @@ function renderDay(index){
  el("title").textContent=day.title;
  el("summary").textContent=day.summary;
  el("note").textContent=day.note;
- el("dashLabel").textContent=day.dashed;
- el("dashLabel").parentElement.hidden=!day.dashed;
  el("airportStrip").hidden=day.outside===undefined;
  if(day.outside!==undefined){
   el("airportText").textContent=index===0?"타오위안 공항 → 메인역 · 시내 지도 밖":"메인역 A1 → 타오위안 공항 · 시내 지도 밖";
   el("airportLink").href=day.stops[day.outside].extra[1];
  }
- el("route").href=day.route;
- el("route").textContent=["시먼딩 → 101 지도 ↗","택시투어 지도 ↗","첫 MRT 구간 ↗","오전 도보 지도 ↗"][index];
  el("pins").replaceChildren();
  el("timeline").replaceChildren();
  day.stops.forEach((stop,i)=>{
@@ -527,6 +621,10 @@ function renderDay(index){
    dot.classList.add("lodging-dot");
   }
   dot.onclick=event=>{
+   if(day.parts&&!mapPins(day).includes(i)){
+    mapPart=mapPart?0:1;
+    renderMapPart();
+   }
    updateSelection(i);
    if(event.detail && matchMedia("(max-width: 770px)").matches){
     el("map").scrollIntoView({block:"nearest"});
@@ -537,6 +635,31 @@ function renderDay(index){
   const title=document.createElement("h3");title.textContent=stop.name;
   const desc=document.createElement("p");desc.textContent=stop.description;
   item.append(time,title,desc);
+  const leg=document.createElement("p");
+  leg.className="travel-leg";
+  const legLabel=document.createElement("strong");
+  legLabel.textContent="타는 곳 → 내리는 곳 ";
+  leg.append(legLabel,travelByDay[index][i]);
+  item.append(leg);
+  const rest=restsByDay[index][i];
+  if(rest){
+   const [when,description,query]=rest;
+   const block=document.createElement("div");
+   block.className="rest";
+   const label=document.createElement("strong");
+   label.textContent="앉아서 쉬기 · "+when;
+   const text=document.createElement("p");
+   text.textContent=description;
+   block.append(label,text);
+   if(query){
+    const link=document.createElement("a");
+    link.textContent="휴식 장소 지도 ↗";
+    link.href=placeMap(query);
+    link.target="_blank";link.rel="noopener";
+    block.append(link);
+   }
+   item.append(block);
+  }
   if(stop.extra){
    const link=document.createElement("a");
    link.textContent=stop.extra[0]+" ↗";link.href=stop.extra[1];link.target="_blank";link.rel="noopener";
@@ -547,6 +670,11 @@ function renderDay(index){
    cashLink.textContent="터미널별 ATM 위치 ↓";cashLink.href="#cash";
    cashLink.style.marginLeft="12px";
    item.append(cashLink);
+   const compareLink=document.createElement("a");
+   compareLink.textContent="공항 교통비 비교 ↓";
+   compareLink.href="#airportTransport";
+   compareLink.style.marginLeft="12px";
+   item.append(compareLink);
   }
   const meals=mealsByDay[index][i];
   if(meals){
@@ -584,10 +712,17 @@ function renderDay(index){
   row.id="stop-"+i;
   row.append(dot,item);el("timeline").append(row);
  });
- updateSelection(day.main[0]);
- drawMap();
+ updateSelection(mapRoute(day)[0]);
+ renderMapPart();
 }
 
+Array.from(el("mapParts").children).forEach((button,index)=>{
+ button.onclick=()=>{
+  mapPart=index;
+  updateSelection(mapRoute(days[activeDay])[0]);
+  renderMapPart();
+ };
+});
 el("hotelLink").href=placeMap(hotel.query);
 tabs.forEach((tab,index)=>{
  tab.onclick=()=>renderDay(index);
