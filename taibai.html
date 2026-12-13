@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f7fa">
+<title>타이베이 3박 4일 · 여행 동선</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.9.0/dist/maplibre-gl.css" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:light;--ink:#191f28;--sub:#4e5968;--muted:#626e7d;--blue:#1762ce;--pale:#e8f1ff;--line:#e6ebf1;--paper:#fff;--bg:#f5f7fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+button,a{-webkit-tap-highlight-color:transparent} button{font:inherit;cursor:pointer} a{color:var(--blue);text-underline-offset:3px} :focus-visible{outline:3px solid #3182f6;outline-offset:3px}
+.shell{max-width:1192px;margin:auto;padding:0 36px 46px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0;border-bottom:1px solid var(--line);font-weight:700;font-size:14px}
+.top a{text-decoration:none;color:var(--sub)}.top nav{display:flex;gap:clamp(8px,2vw,16px);align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.brand{display:flex;align-items:center;gap:9px}
+.logo{width:16px;height:16px;border:5px solid #3182f6;border-radius:50% 50% 50% 2px;transform:rotate(-45deg)}
+.hero{padding:29px 0 25px;display:flex;align-items:end;justify-content:space-between;gap:20px}
+.hero p,h1,h2,h3,p{margin:0}
+.hero .dates{font-size:15px;font-weight:700;color:var(--blue);margin-bottom:4px}
+h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.07em;line-height:1.2;font-weight:800}
+.hotel{font-size:14px;color:var(--sub);padding-bottom:2px}.hotel strong{color:var(--ink)}.hotel a{text-decoration:none}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;background:#e9eef4;border-radius:14px;padding:4px;margin-bottom:16px}
+.tabs button{border:0;border-radius:11px;background:transparent;color:var(--sub);min-height:61px;padding:6px 3px;font-weight:700;text-align:center;line-height:1.4}
+.tabs button[aria-selected=true]{background:var(--paper);color:var(--blue);box-shadow:0 1px 3px #172b4314}
+.tabs small{display:block;font-size:12px;font-weight:600;margin-top:2px}
+.board{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:clip}
+.map-panel{padding:24px;position:sticky;top:12px;min-width:0}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+.panel-head h2,.plan h2{font-size:22px;line-height:1.32;letter-spacing:-.045em}
+.panel-head a{color:var(--blue);background:var(--pale);display:inline-flex;align-items:center;border-radius:10px;min-height:42px;padding:7px 12px;font-size:13px;font-weight:750;text-decoration:none;white-space:nowrap}
+.map{height:clamp(290px,38vw,408px);position:relative;isolation:isolate;overflow:hidden;background:#eff4f4;border:1px solid #e0e9ed;border-radius:15px}
+.map>canvas,.pins,.basemap{position:absolute;inset:0;width:100%;height:100%}
+.basemap{visibility:hidden;pointer-events:none;background:#eff4f4}
+.map.has-basemap .basemap{visibility:visible}
+.map>canvas{pointer-events:none}
+.map-source{display:none;position:absolute;bottom:2px;left:5px;font-size:10px;line-height:1.3;background:#ffffffeb;padding:2px 4px;border-radius:3px;color:#4e5968}
+.map.has-basemap .map-source{display:block}.map-source a{color:inherit;text-decoration:none}
+.pin[data-lodging="true"] b{background:#202b3c;width:46px;height:29px;border-radius:8px;font-size:12px}
+.pin[data-lodging="true"][aria-pressed=true] b{box-shadow:0 0 0 3px #3182f63b}
+.pin[data-lodging="true"] span{display:none}
+.airport-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:9px 0 0;padding:8px 11px;border-radius:9px;background:#f0f4f8;font-size:13px;color:var(--sub)}
+.airport-strip[hidden]{display:none}
+.airport-strip a{flex:none;font-weight:700;text-decoration:none;padding:5px 0}
+.cash-section{margin-top:16px;padding:23px 24px;background:white;border:1px solid var(--line);border-radius:18px;scroll-margin-top:12px}
+.cash-section h2{font-size:22px;letter-spacing:-.04em}
+.cash-section h3{font-size:16px;letter-spacing:-.025em;margin-bottom:5px}
+.cash-section p{font-size:14px;color:var(--sub)}
+.cash-section strong{color:var(--ink)}
+.cash-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin-top:14px}
+.cash-grid>div{min-width:0;border-top:1px solid var(--line);padding-top:12px}
+.cash-section .cash-steps{margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}
+.cash-section .cash-sources{margin:9px 0 0;font-size:13px}
+@media(max-width:600px){.cash-section{padding:17px}.cash-grid{grid-template-columns:minmax(0,1fr)}}
+.stop-meals{margin:9px 0 4px;padding-left:11px;border-left:2px solid #c9defc}
+.meal+.meal{margin-top:10px}
+.meal h4{margin:0 0 2px;font-size:15px;line-height:1.45;letter-spacing:-.02em}
+.meal h4 span{margin-right:6px;color:var(--blue);font-size:12px;font-weight:750}
+.meal p{font-size:14px}
+.meal .meal-meta{color:var(--muted);font-size:12px;margin-top:3px;line-height:1.55}
+.meal-links{display:flex;flex-wrap:wrap;column-gap:12px;align-items:center}
+.meal .meal-links a{font-size:12px;min-height:32px;margin:0}
+.plan-head{display:flex;align-items:start;justify-content:space-between;gap:8px}
+.plan-head #title{margin-right:2px}
+.jump-map{display:none}
+#food,#routeMap{scroll-margin-top:10px}
+.queue-note{font-size:12px;color:var(--muted);margin:0 0 5px;line-height:1.55}
+.pins{pointer-events:none}
+.pin{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;display:grid;place-items:center;width:44px;height:44px;border:0;background:transparent;padding:0;z-index:2}
+.pin[aria-pressed=true]{z-index:3}
+.pin b{display:grid;place-items:center;width:30px;height:30px;border:2px solid #fff;border-radius:50%;font-size:13px;line-height:1;color:white;background:var(--blue);box-shadow:0 2px 6px #203c5555}
+.pin[aria-pressed=true] b{width:38px;height:38px;background:#123d73;box-shadow:0 0 0 4px #3182f636,0 2px 7px #26385060}
+.pin span{position:absolute;pointer-events:none;top:36px;left:50%;transform:translateX(-50%);color:#24364c;font-weight:750;font-size:12px;line-height:1.3;white-space:nowrap;background:#ffffffee;padding:2px 5px;border-radius:4px}
+.pin[data-label="up"] span{top:auto;bottom:38px}.pin[data-label="side"] span{top:15px;left:43px;transform:none}
+.north{position:absolute;right:12px;top:9px;color:#3b5369;font-size:12px;font-weight:800;line-height:1.18;text-align:center;pointer-events:none}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:9px;color:var(--muted);font-size:12px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{display:inline-block;width:18px;height:0;border-top:2px solid #3182f6}
+.legend .dash{border-top:2px dashed #657b95}.legend [hidden]{display:none}
+.selection{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:15px;background:#f2f6fc;padding:10px 13px;border-radius:11px;min-height:58px}
+.selection strong{font-size:14px;display:block}.selection span{font-size:12px;color:var(--sub);display:block}.selection a{font-size:13px;font-weight:750;text-decoration:none;white-space:nowrap;padding:8px 0}
+.plan{min-width:0;border-right:1px solid var(--line);padding:23px 24px 24px}
+.kicker{font-size:13px;color:var(--blue);font-weight:750;margin-bottom:4px}
+.summary{margin:7px 0 12px;color:var(--sub);font-size:14px}
+.timeline{padding:0;margin:0;list-style:none}
+.timeline li{display:grid;grid-template-columns:31px minmax(0,1fr);column-gap:10px;position:relative;padding:11px 0 12px}
+.timeline li:not(:last-child)::before{content:"";position:absolute;left:14px;top:32px;bottom:-11px;width:2px;background:#e5edf8}
+.timeline li+li .item{border-top:1px solid #edf0f4;padding-top:10px;margin-top:-10px}
+.lodging-dot{font-size:10px!important}.dot{position:relative;z-index:1;border:0;background:var(--pale);color:var(--blue);border-radius:50%;width:29px;height:29px;font-size:13px;font-weight:800}
+li.is-active .dot{background:#1762ce;color:white}
+.item{min-width:0}
+.item .time{font-size:12px;font-weight:750;color:var(--blue);font-variant-numeric:tabular-nums}
+.item h3{margin:1px 0 3px;font-size:17px;letter-spacing:-.025em;line-height:1.4}
+.item p{font-size:14px;color:var(--sub);line-height:1.52}
+.item a{font-size:13px;display:inline-flex;margin-top:2px;min-height:32px;align-items:center;text-decoration:none;font-weight:650}
+.note{font-size:13px;background:#eff5fd;color:#294d76;border-radius:10px;padding:10px 12px;margin-top:10px}
+.secondary{max-width:850px;margin:19px auto 0;color:var(--sub);font-size:14px}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:750;color:var(--ink);padding:4px 0}
+details p{margin:6px 0}details ul{margin:5px 0 8px;padding-left:20px}
+@media(max-width:770px){.shell{padding:0 18px 34px}.board{grid-template-columns:minmax(0,1fr)}.map-panel{position:static;padding:17px;border-top:1px solid var(--line)}.plan{border-right:0;padding:19px 17px}.jump-map{display:inline-flex;flex:none;min-height:42px;align-items:center;color:var(--blue);font-weight:700;font-size:13px;text-decoration:none;padding:0 3px}.map{height:292px}.hero{align-items:start;flex-direction:column;gap:7px;padding:22px 0 17px}.hero .dates{font-size:14px}.tabs{margin-bottom:12px}}
+@media(max-width:380px){.shell{padding-inline:12px}.map-panel,.plan{padding-inline:13px}.map{height:274px}.tabs small{font-size:11px}.pin span{font-size:11px}}
+@media print{body{background:white}.shell{padding:0}.map-panel{position:static}.tabs,.top a,.secondary{display:none}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="top"><span class="brand"><span class="logo" aria-hidden="true"></span>대만 여행</span><nav aria-label="빠른 이동"><a href="#food">일정·식사</a><a href="#cash">환전·ATM</a><a id="hotelLink" target="_blank" rel="noopener">숙소 지도 ↗</a></nav></header>
+<header class="hero">
+<div><p class="dates">2026.12.31 – 2027.01.03</p><h1>타이베이 3박 4일</h1></div>
+<p class="hotel"><strong>메이어 인</strong> · 타이베이 메인역 앞</p>
+</header>
+<nav class="tabs" role="tablist" aria-label="여행 날짜">
+<button id="tab-0" role="tab" aria-controls="day" aria-selected="true" type="button">12.31 목<small>도착 · 불꽃</small></button>
+<button id="tab-1" role="tab" aria-controls="day" aria-selected="false" tabindex="-1" type="button">1.1 금<small>택시투어</small></button>
+<button id="tab-2" role="tab" aria-controls="day" aria-selected="false" tabindex="-1" type="button">1.2 토<small>시내 여행</small></button>
+<button id="tab-3" role="tab" aria-controls="day" aria-selected="false" tabindex="-1" type="button">1.3 일<small>디화제 · 귀국</small></button>
+</nav>
+<section class="board" id="day" role="tabpanel" aria-labelledby="tab-0">
+<div class="plan" id="food">
+<div class="plan-head"><div><p class="kicker" id="date"></p><h2 id="title"></h2></div><a class="jump-map" href="#routeMap">지도 보기 ↓</a></div>
+<p id="summary" class="summary"></p>
+<p class="queue-note">대기는 방문 후기와 일정에 잡아둘 여유예요. 연말연시에는 4인 자리가 더 늦어질 수 있어요.</p>
+<ol id="timeline" class="timeline"></ol><p id="note" class="note"></p>
+</div>
+<div class="map-panel" id="routeMap">
+<div class="panel-head"><h2>이동 지도</h2><a id="route" target="_blank" rel="noopener">구글 지도에서 경로 ↗</a></div>
+<div class="map" id="map" aria-label="선택한 날짜의 방문 지점">
+<div id="basemap" class="basemap" aria-hidden="true"></div><canvas id="canvas" aria-hidden="true"></canvas><div class="north" aria-hidden="true">▲<br>북</div><div class="pins" id="pins"></div>
+<div class="map-source"><a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> · <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></div>
+</div>
+<div class="legend"><span><i></i>방문 순서</span><span><i class="dash"></i><span id="dashLabel">복귀</span></span><span id="mapLabel">위치와 방향 요약</span></div>
+<div class="airport-strip" id="airportStrip" hidden><span id="airportText"></span><a id="airportLink" target="_blank" rel="noopener">공항 MRT ↗</a></div>
+<div class="selection" aria-live="polite"><div><strong id="placeName"></strong><span id="placeTime"></span></div><a id="placeLink" target="_blank" rel="noopener">장소 지도 ↗</a></div>
+</div>
+</section>
+<section class="cash-section" id="cash" aria-labelledby="cashTitle">
+<h2 id="cashTitle">4명 환전과 공항 ATM</h2>
+<p class="summary"><strong>현지 총예산 100만 원</strong>이면 숙소·항공·택시투어 결제 후 식비, 교통, 소소한 쇼핑에 적당해요. 12/13 기준으로 약 <strong>NT$25,000</strong>이에요.</p>
+<div class="cash-grid">
+<div><h3>공항 첫 인출 · 4명 합계 NT$12,000</h3><p>약 48만 원, 1인 NT$3,000 기준. 야시장·스펀·지우펀·이지카드에 쓸 현금으로 시작해요. 현금 지출이 더 많으면 시내에서 <strong>NT$4,000</strong>을 추가하고, 나머지는 카드 결제에 써요.</p></div>
+<div><h3>카드 두 장이면 NT$6,000씩</h3><p>각자 본인 카드로 출금해요. 한 장이면 트래블월렛 앱에서 남은 출금 한도와 ATM 화면의 1회 한도를 확인한 뒤 필요한 만큼 나눠 뽑아요.</p></div>
+<div><h3>T1 도착 · 1층 입국장</h3><p>수하물·세관을 지나 <strong>Mega Bank(兆豐銀行) ATM</strong>을 찾아요. 출금한 뒤 공항 MRT <strong>A12</strong> 표지로 이동해요.</p><p class="cash-sources"><a href="https://www.fisc.com.tw/TC/Download/atmfc.pdf#page=18">T1 ATM 위치 목록 ↗</a></p></div>
+<div><h3>T2 도착 · 1층 입국장 또는 지하 2층</h3><p>1층에서 <strong>Mega Bank(兆豐銀行)</strong> 또는 <strong>Bank of Taiwan(臺灣銀行)</strong>의 VISA 표시 ATM을 찾아요. 줄이 길면 공항 MRT <strong>A13</strong>으로 내려가며 <strong>B2 푸드코트 쪽 Mega Bank ATM</strong>을 확인해요.</p><p class="cash-sources"><a href="https://www.fisc.com.tw/TC/Download/atmfc.pdf#page=19">T2 ATM 위치 목록 ↗</a> · <a href="https://www.tymetro.com.tw/tymetro-new/en/_pages/travel-guide/A13">A13·B2 역 안내 ↗</a></p></div>
+</div>
+<div class="cash-steps"><h3>ATM에서 뽑는 순서</h3>
+<p>앱에서 <strong>TWD 충전</strong> → <strong>VISA 표시 ATM</strong>에 실물카드 넣기 → <strong>Withdrawal / TWD</strong> 선택 → 금액과 수수료 확인. 원화 환산 선택지가 나오면 <strong>TWD 결제 / Without conversion</strong>을 골라요.</p>
+<p class="cash-sources">트래블월렛 한도는 1회 미화 400달러 상당이에요. 한국 시간 기준 월 미화 500달러 상당까지 트래블월렛 인출 수수료가 없고, 초과분에는 2%가 붙어요. 현지 ATM 수수료는 별도일 수 있어요.</p>
+<p class="cash-sources"><a href="https://web.taoyuan-airport.com/floormap">타오위안 공항 층별 지도 ↗</a> · <a href="https://docs.channel.io/travelwallet/ko/articles/5d51ec3d">출금 한도·수수료 ↗</a> · <a href="https://www.xe.com/en-us/currencyconverter/convert/?Amount=1&amp;From=TWD&amp;To=KRW">환율 참고 ↗</a></p>
+</div>
+</section>
+<section class="secondary" aria-label="여행 참고 정보">
+<details><summary>항공편과 숙소</summary>
+<p><strong>가는 편</strong> · 12/31 08:00 출발. 도착 시각은 확인 중. 타오위안 공항 도착 후 공항 MRT 급행으로 타이베이역 A1 이동.</p>
+<p><strong>오는 편</strong> · 1/3 17:05 타오위안 공항 출발. 항공권에서 터미널 확인. A1에서 급행 탑승 시 T1 약 35분, T2 약 39분.</p>
+<p><strong>메이어 인</strong> · 3–5F, No. 50, Sec. 1, Zhongxiao W. Rd., Zhongzheng Dist., Taipei.</p>
+</details>
+<details><summary>비 오는 날과 식사 대안</summary>
+<ul>
+<li>시내에 비가 오면 타이베이역 Q스퀘어 B3 푸드코트와 중산 지하상가를 이용. 츠펑제는 중산역 R9에서 나오는 지상 골목.</li>
+<li>1/2 점심은 중샤오푸싱역 근처 마스터짐 우육면으로 변경 가능. 101을 본 뒤 라오허제 대신 찌아펀 신생점 훠궈를 선택하면 저녁 동선이 시내 쪽으로 바뀜.</li>
+<li>1/3 디화제를 건너뛰면 타이베이역 딤딤섬에서 식사하고 짐을 찾아 공항으로 이동.</li>
+</ul>
+</details>
+<details><summary>참고한 일정과 여행 후기</summary>
+<ul>
+<li><a href="https://2027newyear.travel.taipei/zh-tw/">타이베이시 카운트다운 행사·교통</a> · <a href="https://www.taipei-101.com.tw/tw/newscontent/n20261208001-TAIPEI-101-Unveils-">101 불꽃 발표</a></li>
+<li><a href="https://newtaipei.travel/en/Attractions/Detail/111592">스펀폭포 운영시간</a> · <a href="https://asiaroamer.com/en/taiwan/jiufen-shifen-yehliu/">예스지 방문 후기</a> · <a href="https://www.kkday.com/ko/product/263046-skyline-tea-house-jiufen-new-taipei">해열루 좌석 예약</a> · <a href="https://polle.com/place/5oJoeB/%E5%8D%81%E5%88%86%E6%BA%9C%E5%93%A5%E7%87%92%E7%83%A4%E9%9B%9E%E7%BF%85%E5%8C%85%E9%A3%AF">스펀 닭날개 볶음밥 후기</a> · <a href="https://jiufenoldstreet.com/food">지우펀 먹거리</a></li>
+<li><a href="https://travel.tycg.gov.tw/en/traffic/airportmrt">공항 MRT</a> · <a href="https://web.metro.taipei/QRCode/TaipeiMetroGuides/TaipeiMetroGuide_English.pdf">타이베이 MRT 노선</a> · <a href="https://twac.immigration.gov.tw/">대만 입국신고 TWAC</a></li>
+<li><a href="https://www.instagram.com/reel/Ddyqxk4zrYh/">시먼딩 맛집 릴</a> · <a href="https://www.instagram.com/p/DgC4Mi2H7L7/">융캉제 추천 글</a> · <a href="https://www.instagram.com/p/DgHkF5AEfjF/">Open Smile 후기</a> · <a href="https://guide.michelin.com/en/article/travel/where-to-eat-at-raohe-night-market-taipei">라오허제 먹거리</a> · <a href="https://www.taipeitourism.org/dadaocheng-dihua-street/">디화제 도보 후기</a></li>
+<li><a href="https://tossmini-docs.toss.im/tds-mobile/">토스 디자인 시스템 참고</a></li>
+</ul>
+</details>
+</section>
+</main>
+<noscript><p>날짜별 일정과 지도를 보려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+<script>
+const hotel={name:"숙소 · 메이어 인",short:"숙소",lodging:true,query:"Mayer Inn Taipei",xy:[121.5159,25.0461]};
+const locations={
+ airport:{name:"타오위안 공항",short:"타오위안 공항",query:"Taiwan Taoyuan International Airport",xy:[121.2328,25.0797]},
+ ximen:{name:"시먼딩 · 만년빌딩",short:"시먼딩",query:"Wannian Commercial Building Taipei",xy:[121.5066,25.0437]},
+ plaza:{name:"신이구 · 타이베이 101 카운트다운",short:"101 불꽃",query:"Taipei City Hall Citizens Square",xy:[121.5646,25.0375]},
+ yehliu:{name:"예류 지질공원",short:"예류",query:"Yehliu Geopark",xy:[121.68992,25.20529]},
+ falls:{name:"스펀폭포",short:"스펀폭포",query:"Shifen Waterfall Visitor Center",xy:[121.7872,25.0490]},
+ shifen:{name:"스펀 라오제",short:"스펀",query:"Shifen Old Street",xy:[121.7753,25.04266]},
+ jiufen:{name:"지우펀 라오제",short:"지우펀",query:"Jiufen Old Street",xy:[121.8435,25.1088]},
+ yongkang:{name:"융캉제 · 동먼",short:"융캉제",query:"L’Atelier Lotus Taipei Yongkang",xy:[121.5297,25.0306]},
+ openSmile:{name:"Open Smile · 타이베이 101",short:"신이구",query:"開囍滷肉專賣店 Open Smile Taipei",xy:[121.5658,25.0276]},
+ raohe:{name:"라오허제 야시장",short:"라오허제",query:"Raohe Street Night Market Taipei",xy:[121.5776,25.0505]},
+ dihua:{name:"디화제 · 하해성황묘",short:"디화제",query:"Taipei Xia-Hai City God Temple",xy:[121.51022,25.0556]},
+ a1:{name:"메이어 인 → 공항 MRT A1",short:"공항 MRT A1",query:"Taoyuan Airport MRT A1 Taipei Main Station",xy:[121.5130,25.0483]}
+};
+const stop=(place,time,description,extra)=>({...place,time,description,extra});
+function gmap(type, params){
+ return "https://www.google.com/maps/"+type+"/?"+new URLSearchParams({api:"1",...params});
+}
+const placeMap=query=>gmap("search",{query});
+const directions=(origin,destination,travelmode,waypoints=[])=>gmap("dir",{origin,destination,travelmode,...(waypoints.length?{waypoints:waypoints.join("|")}:{})});
+const {airport,ximen,plaza,yehliu,falls,shifen,jiufen,yongkang,openSmile,raohe,dihua,a1}=locations;
+const days=[
+ {
+  date:"12월 31일 목요일",title:"시먼딩에서 저녁, 101에서 새해",summary:"오전 출발편. 시내 일정은 호텔에 짐을 맡긴 뒤 시작해요.",region:"city", dashed:"",
+  route:directions(ximen.query,plaza.query,"transit"),
+  stops:[
+   stop(airport,"08:00 출발 · 도착 시각 확인 중","타오위안에 도착하면 입국장 ATM에서 4명 현금 NT$12,000부터 준비하고, 공항 MRT 급행으로 타이베이역 A1.",["공항 → 메이어 인",directions(airport.query,hotel.query,"transit")]),
+   stop(hotel,"시내 도착 후","메이어 인에 짐 맡기기. 체크인 전 보관 가능 여부는 호텔에 확인."),
+   stop(ximen,"오후 · 저녁","파란선으로 시먼역 한 정거장. 홍러우를 보고 만년빌딩 지하에서 이른 저녁을 먹어요."),
+   stop(plaza,"19:00 행사 시작 · 00:00 불꽃","시청 앞 카운트다운. 시청역이 붐비면 국부기념관역 또는 융춘역 쪽으로 접근.",["공식 행사·교통","https://2027newyear.travel.taipei/zh-tw/"])
+  ],main:[1,2,3],outside:0,note:"시내에 늦게 도착하면 시먼딩을 줄이고 신이구로 바로 이동. 새벽 귀가를 고려해 다음 날 오전은 숙소 근처에서 보내요."
+ },
+ {
+  date:"1월 1일 금요일",title:"예류·스펀·지우펀 택시투어",summary:"11:00–20:00 예약 일정 · 정차와 이동 시간은 예상 범위",region:"coast",dashed:"숙소 복귀",
+  route:directions(hotel.query,jiufen.query,"driving",[yehliu.query,falls.query,shifen.query]),
+  stops:[
+   stop(hotel,"11:00 · 픽업","메인역 주변에서 아침을 먹고 11시 픽업. 실제 픽업·하차 지점은 기사님 안내 기준."),
+   stop(yehliu,"12:00 전후","해안 산책과 여왕머리. 스펀이 15시 이후라 점심이 필요하면 예류에서 먼저 먹고 출발해요."),
+   stop(falls,"14:15 전후","폭포 전망대까지 도보. 겨울에는 16:30 입장 마감이어서 라오제보다 먼저."),
+   stop(shifen,"15:15 전후","스펀역 앞 철길 골목에서 풍등을 날려요."),
+   stop(jiufen,"16:30–18:40 전후","홍등 골목을 둘러보고 지우펀에서 저녁. 해열루는 17:00–17:30대 후보이며 현재 예약 전이에요.",["해열루 식사 메뉴·매장 연락처","https://newtaipei.travel/zh-tw/shop/detail/206790"])
+  ],main:[0,1,2,3,4],returning:true,note:"18:40 전후 지우펀에서 출발해 20:00까지 타이베이 복귀 예정. 연휴 정체에 따라 기사님과 시간을 조정해요."
+ },
+ {
+  date:"1월 2일 토요일",title:"융캉제에서 라오허제까지",summary:"동먼에서 신이구로 이동하고 쑹산 야시장까지 이어지는 날",region:"city",dashed:"숙소 방향 복귀",
+  route:directions(hotel.query,"Dongmen Station Taipei","transit"),
+  stops:[
+   stop(hotel,"08:30–09:00 전후","타이베이 메인역에서 빨간선으로 동먼역."),
+   stop(yongkang,"09:00–11:30","동먼역에서 융캉제 골목을 걸어요. 누가크래커를 먼저 사고, LAI HAO와 간식 가게에 들러요.",["융캉제 도보 경로",directions("Dongmen Station Taipei","Ciao Ciao Scones Yongkang Taipei","walking",[yongkang.query,"Tian Jin Onion Pancake Taipei","LAI HAO Yongkang Taipei"])]),
+   stop(openSmile,"12:00–16:30","동먼에서 빨간선으로 101/세계무역센터역. 점심을 먹고 101 전망대나 송산문창원구로.",["동먼 → 101 MRT",directions("Dongmen Station Taipei","Taipei 101 World Trade Center Station","transit")]),
+   stop(raohe,"17:00 이후","쑹산역·츠유궁 쪽에서 야시장으로 들어가요. 귀가는 초록선 쑹산역 → 베이먼역.",["Open Smile → 라오허제",directions(openSmile.query,raohe.query,"transit")])
+  ],main:[0,1,2,3],returning:true,note:"융캉제에서 대기가 길어지면 간식 가게를 하나만 고르고, 라오허제는 저녁 피크 전에 들어가요."
+ },
+ {
+  date:"1월 3일 일요일",title:"디화제 산책 후 타오위안 공항",summary:"17:05 출발 · 오전에 숙소 주변을 둘러보고 공항으로",region:"close",dashed:"",
+  route:directions(dihua.query,a1.query,"walking",[hotel.query]),
+  stops:[
+   stop(hotel,"09:30 전후","체크아웃. 호텔에 짐을 맡길 수 있으면 디화제에 가볍게 다녀와요."),
+   stop(dihua,"10:00–11:30","하해성황묘와 디화제 차·소품 가게. 키링은 디화제 1단 108호 梁山泊壹零捌."),
+   stop(a1,"12:00–12:30 · 호텔 출발 목표","호텔에서 짐을 찾고 A1로 도보 이동. 공항 급행은 T1 약 35분, T2 약 39분.",["호텔 → A1 도보",directions(hotel.query,a1.query,"walking")]),
+   stop(airport,"14:00 전후 공항 도착 목표 · 17:05 출발","항공권의 출발 터미널 확인. 기념품이나 점심은 공항에 도착한 뒤에도 들를 수 있어요.",["A1 → 타오위안 공항",directions(a1.query,airport.query,"transit")])
+  ],main:[0,1,2],outside:3,note:"디화제와 호텔을 도보로 연결했어요. 가게가 늦게 열거나 비가 오면 Q스퀘어에서 가볍게 먹고 공항으로 이동해요."
+ }
+];
+// Meals are grouped under the stop where the group can eat them.
+const mealsByDay=[
+ {
+  2:[
+   ["저녁","진위엔파이구 金園排骨","파이구판은 양념한 돼지갈비를 튀겨 밥과 반찬을 곁들인 한 접시. 구운 닭다리 덮밥도 있어요.","줄 있음 · 후기 15–20분, 연말 일정에는 30분 여유","金園排骨 萬年大樓 台北","https://playtw.i7tou.com/taipei-jinyuan-pork-ribs-wannian-store/"],
+   ["같은 건물 대안","라오산동 老山東牛肉家常麵店","굵은 수타 우육면이나 마장면(참깨장에 비비는 고소한 국수). 진위엔파이구와 같은 만년빌딩 지하예요.","토요일 17시경 후기 약 15분 · 일정에는 20–30분","老山東牛肉家常麵店 台北","https://carina.com.tw/%E3%80%90%E8%80%81%E5%B1%B1%E6%9D%B1%E7%89%9B%E8%82%89%E5%AE%B6%E5%B8%B8%E9%BA%B5%E5%BA%97%E3%80%9170%E5%B9%B4%E5%82%B3%E6%89%BF%E7%B1%B3%E5%85%B6%E6%9E%97%E5%BF%85%E6%AF%94%E7%99%BB%E6%8E%A8/"],
+   ["일찍 도착하면","일갑자찬음 一甲子餐飲","동파육 덮밥이나 과바오(접은 찐빵에 돼지고기 조림, 절인 채소, 땅콩가루를 채운 대만식 샌드위치).","인기점 · 후기 20–60분, 한 시간 이상 사례도 있음","一甲子餐飲 台北","https://food.timetables.tw/restaurant/ChIJT81rBaipQjQR6Jc9USFITI8/"]
+  ]
+ },
+ {
+  0:[["픽업 전 아침","메인역 근처 두유집","두유와 단빙(얇은 전병에 달걀을 부쳐 말아낸 대만식 아침). 용허또우장 등 가까운 영업점을 골라요.","지점마다 달라요 · 11시 픽업에 맞춰 줄 긴 곳은 건너뛰기","永和豆漿 台北車站"]],
+  1:[["점심 선택","예류 주변에서 간단히","어묵탕이나 국수 한 그릇. 식당에서 오래 걸릴 것 같으면 포장하고, 스펀 닭날개는 간식으로 남겨요.","당일 기사님이 안내하는 정차 지점 기준"]],
+  3:[["풍등 전후 간식","류거 닭날개 볶음밥 十分溜哥","뼈를 뺀 닭날개에 볶음밥을 채워 구운 간식. 기본맛이나 매운맛을 골라요.","포장 줄 있음 · 안내 5–10분, 신정에는 10–20분 여유","十分溜哥燒烤雞翅包飯","https://www.tripstore.kr/blog/%EC%8A%A4%ED%8E%80-%EB%A7%9B%EC%A7%91-%ED%8F%AD%ED%8F%AC-%EA%B8%B0%EC%B0%BB%EA%B8%B8-%EB%A1%9C%EC%BB%AC-%EA%B0%84%EC%8B%9D-%EA%B0%80%EC%9D%B4%EB%93%9C"]],
+  4:[
+   ["전망 보며 저녁","해열루 경관차방 海悅樓","홍샤오 우육면(간장과 향신료로 끓인 진한 소고기 국수), 굴소스 버섯닭, 장어구이, 1인 훠궈. 저녁 자리는 매장에 4인으로 문의해요.","신정 현장 대기는 확인 어려움 · 17:00–17:30대 식사 자리 문의","九份海悅樓景觀茶坊","https://newtaipei.travel/zh-tw/shop/detail/206790",["KKday 차·다과 예약","https://www.kkday.com/ko/product/263046-skyline-tea-house-jiufen-new-taipei"]],
+   ["골목 저녁 대안","장지 전통 어묵탕 張記傳統魚丸","동그란 생선살 완자를 넣은 맑은 국물. 돼지고기 조림을 얹은 루러우판을 곁들이면 한 끼가 돼요.","신정 실측 자료 부족 · 15분 이상 기다리면 골목 간식으로 전환","張記傳統魚丸 九份","https://jiufenoldstreet.com/food"],
+   ["골목 간식·디저트","진즈 바완 · 아간이 타로볼","바완은 반투명하고 쫀득한 전분피에 돼지고기 소를 넣은 만두. 타로볼은 토란을 반죽해 만든 쫄깃한 경단이에요.","가게별 대기 자료 부족 · 줄이 짧은 한 곳을 골라요","金枝紅糟肉圓 九份","https://jiufenoldstreet.com/food",["아간이 타로볼 지도",placeMap("阿柑姨芋圓 九份")]]
+  ]
+ },
+ {
+  1:[
+   ["오전 간식","천진총좌빙 天津蔥抓餅","파를 넣은 겹겹의 바삭한 전병. 든든하게 먹으려면 달걀을 추가해요.","줄 있음 · 후기 10–15분, 토요일 15–25분 여유","天津蔥抓餅 永康街","https://achu.tw/tianjin-scallion-pancake/"],
+   ["간식 겸 선물","라뜰리에루터스 甜滿","파 크래커 사이에 쫀득한 우유 누가를 넣은 대만식 과자. 도착하면 먼저 들러요.","편차 큼 · 후기 5–50분, 일정에는 30–60분 여유","甜滿 L'Atelier Lotus 永康街","https://piknalife.com/latelier-lotus/",["비 오는 날 5분 후기","https://linrenching.net/17278/latelier_lotus_nougat_cookies/"]],
+   ["디저트 대안","Ciao Ciao Scones 悄悄好食","겹겹이 바삭한 스콘을 크림과 함께. 융캉공원 근처에서 포장해도 좋아요.","주말 줄 있음 · 시간 후기는 부족, 포장 우선","Ciao Ciao Scones 永康店","https://jefferylifenotes.com/ciao-ciao-scones-yongkang-taipei-guide/"]
+  ],
+  2:[
+   ["점심","Open Smile 開囍滷肉專賣店","마라 루러우판은 잘게 썬 돼지고기를 간장에 졸여 얹은 밥에 얼얼한 풍미를 더한 메뉴. 홍샤오로우 덮밥은 간장 양념 고기와 곁들임 반찬이 한 그릇에 나와요.","피크에 줄·품절 가능 · 착석·음식 나오는 시간에 30–45분 여유","開囍滷肉專賣店 Taipei","https://sdareso.com/food/8313/2026%20%E4%BF%A1%E7%BE%A9%E5%8D%80%E7%BE%8E%E9%A3%9F%E6%8E%A8%E8%96%A6%20TOP%2010%EF%BD%9C%E5%BF%85%E6%AF%94%E7%99%BB%E3%80%81%E7%B1%B3%E5%85%B6%E6%9E%97%E8%A9%95%E9%91%91%205%20%E5%AE%B6%EF%BC%8BGoogle%20%E9%AB%98%E8%A9%95%E8%AB%96%E5%9C%A8%E5%9C%B0%E5%90%8D%E5%BA%97%205%20%E5%AE%B6"],
+   ["점심 바꿀 때","마스터짐 우육면 竣師父牛肉麵","트러플 홍샤오는 진한 간장 베이스에 트러플 향을 더한 국수, 칭뚠은 맑은 소고기 국물이에요. 중샤오푸싱으로 들렀다가 101로 가요.","좌석이 적음 · 평일 저녁 후기 약 20분, 4명은 25–40분 여유","竣師父牛肉麵 Taipei","https://tenjo.tw/masterjim/"]
+  ],
+  3:[
+   ["야시장 저녁","푸저우 후추빵 福州世祖胡椒餅","후추로 간한 돼지고기와 파를 채워 화덕에 구운 빵. 식사로 먹을 땐 시장 안 약재 돼지갈비탕을 곁들여요.","토요일 17시대 15–30분 여유 · 19시 이후 30분 이상 사례","福州世祖胡椒餅 饒河夜市","https://uptogo.com.tw/%E7%BE%8E%E9%A3%9F/%E9%A5%92%E6%B2%B3%E5%A4%9C%E5%B8%82%E8%83%A1%E6%A4%92%E9%A4%85%E5%B9%BE%E9%BB%9E%E9%96%8B%EF%BC%9F/"],
+   ["야시장 대신 저녁","찌아펀 훠궈 신생점 加分100%","우유의 고소함과 마라의 얼얼함이 있는 육수에 각자 고기·채소를 익혀 먹어요. 신생점은 채소·사리 셀프바가 있어요.","온라인 4인 예약 가능 · 현장 대기 시간은 미확인","加分100% 台北新生店","https://giafine100.com/%E5%88%86%E5%BA%97%E8%B3%87%E8%A8%8A/",["신생점 예약", "https://booking.menushop.tw/giafine5"]]
+  ]
+ },
+ {
+  2:[
+   ["11시대 이른 점심","딤딤섬 타이베이역점 點點心 新光北車店","하가우는 얇고 투명한 피에 새우를 넣은 찐만두. 새우튀김도 함께 주문해 나눠 먹어요. 역 2층 서3문 쪽이에요.","주말 후기 약 5분부터 30–60분 사례까지 · 20분 넘으면 푸드코트","點點心 新光北車店","https://boo2k.com/dim-dim-sum-taipei-station/",["공식 지점 안내","https://www.dimdimsum.tw/pages/store-info"]],
+   ["공항 시간 우선","Q스퀘어 B3 푸드코트","국수나 덮밥을 줄 짧은 매장에서 골라요. 시간이 빠듯하면 공항에 도착해 점심을 먹어요.","매장별 편차 · 12:30 호텔 출발 목표 유지","Q Square Taipei","https://www.qsquare.com.tw/floor-guide.php?lv01_type=B3"]
+  ]
+ }
+];
+
+const el=id=>document.getElementById(id);
+const tabs=Array.from(document.querySelectorAll('[role="tab"]'));
+const canvas=el("canvas");
+const context=canvas.getContext("2d");
+let activeDay=0;
+let liveMap;
+let liveStyleReady=false;
+let mapCenter=[121.53,25.047];
+let mapZoom=12;
+
+function loadStreetMap(){
+ const script=document.createElement("script");
+ script.src="https://unpkg.com/maplibre-gl@5.9.0/dist/maplibre-gl.js";
+ script.async=true;
+ script.onload=()=>{
+  if(!window.maplibregl?.Map)return;
+  try{
+   liveMap=new maplibregl.Map({
+    container:"basemap",
+    style:"https://tiles.openfreemap.org/styles/positron",
+    center:mapCenter,zoom:mapZoom,interactive:false,attributionControl:false,
+    trackResize:false,fadeDuration:0
+   });
+   liveMap.getCanvas().setAttribute("tabindex","-1");
+   liveMap.once("load",()=>{
+    for(const layer of liveMap.getStyle().layers){
+     if(layer.type==="symbol"&&layer["source-layer"]==="place"){
+      liveMap.setLayoutProperty(layer.id,"visibility","none");
+     }
+    }
+    liveStyleReady=true;
+    el("map").classList.add("has-basemap");
+    el("mapLabel").textContent="파란 선은 이동 방향 요약";
+    drawMap();
+   });
+   liveMap.on("webglcontextlost",()=>{
+    liveStyleReady=false;
+    el("map").classList.remove("has-basemap");
+    el("mapLabel").textContent="위치와 방향 요약";
+    drawMap();
+   });
+  }catch(error){console.info("기본 지도를 표시합니다.",error);}
+ };
+ document.head.append(script);
+}
+
+const terrain={
+ tamsui:[[121.487,25.081],[121.498,25.070],[121.503,25.059],[121.502,25.048],[121.498,25.036],[121.492,25.023]],
+ keelung:[[121.498,25.070],[121.518,25.075],[121.538,25.079],[121.551,25.076],[121.557,25.069],[121.553,25.063],[121.554,25.059],[121.568,25.057],[121.579,25.056],[121.591,25.060],[121.606,25.065],[121.624,25.064],[121.662,25.075],[121.702,25.098],[121.735,25.096],[121.761,25.070],[121.787,25.049]],
+ coast:[[121.455,25.307],[121.555,25.303],[121.599,25.282],[121.623,25.258],[121.645,25.236],[121.652,25.203],[121.675,25.197],[121.699,25.217],[121.695,25.201],[121.711,25.188],[121.733,25.168],[121.755,25.155],[121.779,25.151],[121.790,25.137],[121.812,25.136],[121.858,25.126],[121.906,25.122],[121.945,25.102],[122.000,25.080]],
+ yangmingshan:[[121.491,25.122],[121.512,25.142],[121.536,25.156],[121.567,25.150],[121.591,25.162],[121.628,25.153],[121.629,25.122],[121.595,25.112],[121.558,25.116],[121.526,25.115]],
+ hills:[[121.555,25.012],[121.568,25.021],[121.591,25.020],[121.602,25.048],[121.616,25.052],[121.638,25.029],[121.628,24.999],[121.586,24.991]]
+};
+
+function drawMap(){
+ const day=days[activeDay];
+ const bounds=el("map").getBoundingClientRect();
+ const width=bounds.width-2;
+ const height=bounds.height-2;
+ if(width<=0||height<=0)return;
+ const density=Math.min(devicePixelRatio||1,2);
+ canvas.width=Math.round(width*density);
+ canvas.height=Math.round(height*density);
+ const ctx=context;
+ ctx.setTransform(canvas.width/width,0,0,canvas.height/height,0,0);
+ const visible=day.main.map(index=>day.stops[index].xy);
+ const lons=visible.map(p=>p[0]);
+ const lats=visible.map(p=>p[1]);
+ const cx=(Math.min(...lons)+Math.max(...lons))/2;
+ const cy=(Math.min(...lats)+Math.max(...lats))/2;
+ const cos=Math.cos(cy*Math.PI/180);
+ const scale=Math.min((width-125)/Math.max(.019,(Math.max(...lons)-Math.min(...lons))*cos), (height-112)/Math.max(.022,Math.max(...lats)-Math.min(...lats)));
+ mapCenter=[cx,cy];
+ mapZoom=Math.log2(scale*360*cos/512);
+ if(liveMap){
+  liveMap.resize();
+  liveMap.jumpTo({center:mapCenter,zoom:mapZoom});
+ }
+ const approximateProject=([lon,lat])=>[width/2+(lon-cx)*scale*cos,height/2-(lat-cy)*scale];
+ const project=coords=>{
+  if(!liveStyleReady)return approximateProject(coords);
+  const point=liveMap.project(coords);
+  return [point.x,point.y];
+ };
+ function line(points,color,weight,dashes=[],fill){
+  ctx.beginPath();
+  points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+  if(fill){ctx.closePath();ctx.fillStyle=fill;ctx.fill();}
+  ctx.strokeStyle=color;ctx.lineWidth=weight;ctx.lineJoin="round";ctx.lineCap="round";ctx.setLineDash(dashes);ctx.stroke();ctx.setLineDash([]);
+ }
+ function region(points,fill){line(points.map(project),fill,1,[],fill);}
+ function label(value,point){
+  const [x,y]=project(point);
+  ctx.font='700 11px "Apple SD Gothic Neo", sans-serif';
+  ctx.lineWidth=3;
+  ctx.strokeStyle="#fffffff0";
+  ctx.strokeText(value,x,y);
+  ctx.fillStyle="#52657b";ctx.fillText(value,x,y);
+ }
+ const isCoast=day.region==="coast";
+ if(!liveStyleReady){
+  ctx.fillStyle="#f1f5f2";ctx.fillRect(0,0,width,height);
+  if(isCoast){
+   region([...terrain.coast,[122.05,25.48],[121.30,25.48],[121.30,25.32]],"#d8eaf4");
+   region(terrain.yangmingshan,"#e0ecd9");
+  }else{
+   region(terrain.hills,"#e2eedc");
+   const cityStreets=[
+    [[121.505,25.046],[121.515,25.0466],[121.541,25.0415],[121.565,25.0410],[121.583,25.0410]],
+    [[121.507,25.035],[121.519,25.0372],[121.530,25.0337],[121.565,25.0331],[121.582,25.0329]],
+    [[121.506,25.052],[121.517,25.0532],[121.534,25.0522],[121.554,25.0519],[121.576,25.0510]],
+    [[121.521,25.063],[121.521,25.053],[121.521,25.039],[121.519,25.028]],
+    [[121.542,25.064],[121.543,25.053],[121.543,25.043],[121.543,25.028]]
+   ];
+   cityStreets.forEach(street=>{
+    line(street.map(project),"#dbe3df",5);
+    line(street.map(project),"#fff",3);
+   });
+  }
+  line(terrain.tamsui.map(project),"#cce4f2",isCoast?4:12);
+  line(terrain.keelung.map(project),"#cce4f2",isCoast?3:8);
+ }
+ if(isCoast){
+  label("동중국해",[121.770,25.216]);
+  label("양밍산",[121.555,25.146]);
+  label("지룽",[121.736,25.127]);
+  label("타이베이 시내",[121.535,25.066]);
+ }else if(day.region==="close"){
+  label("타이베이 메인역",[121.5178,25.0500]);
+  label("다다오청",[121.5044,25.0590]);
+ }else{
+  label("타이베이 메인역",[121.514,25.0508]);
+  label("중산",[121.522,25.0595]);
+  label("다안",[121.545,25.0230]);
+  label("단수이강",[121.496,25.061]);
+  label("지룽강",[121.571,25.065]);
+  if(!liveStyleReady){
+   label("충샤오동로",[121.540,25.0446]);
+   label("신이로",[121.546,25.0332]);
+  }
+ }
+ const points={};
+ day.main.forEach(index=>{points[index]=project(day.stops[index].xy);});
+ const routePoints=day.main.map(index=>points[index]);
+ if(day.returning){
+  const start=routePoints.at(-1),end=routePoints[0];
+  const bend=[(start[0]+end[0])/2,(start[1]+end[1])/2+26];
+  line([start,bend,end],"#66829e",2,[5,5]);
+ }
+
+ line(routePoints,"#fff",7);
+ line(routePoints,"#3182f6",3);
+ for(let i=1;i<routePoints.length;i++){
+  const [a,b]=[routePoints[i-1],routePoints[i]];
+  const dx=b[0]-a[0],dy=b[1]-a[1],distance=Math.hypot(dx,dy);
+  if(distance<47)continue;
+  const u=dx/distance,v=dy/distance;
+  const x=(a[0]+b[0])/2,y=(a[1]+b[1])/2;
+  line([[x-5*u-4*v,y-5*v+4*u],[x+3*u,y+3*v],[x-5*u+4*v,y-5*v-4*u]],"#1662cb",2);
+ }
+ let scaleKm=isCoast?5:0.5;
+ const scaleWidth=scale*scaleKm/111.2;
+ const y=height-16;
+ line([[width-13-scaleWidth,y],[width-13,y]],"#607584",2);
+ ctx.fillStyle="#465a6b";ctx.textAlign="right";ctx.font='11px sans-serif';ctx.fillText(scaleKm===0.5?"500 m":"5 km",width-13,y-5);ctx.textAlign="left";
+
+ const moves=[{}, {2:[11,-34],3:[-10,20]}, {}, {0:[12,14],2:[-13,-11]}][activeDay];
+ const labelsAbove=[[1],width>440?[2,4]:[2],[],[1,2]][activeDay];
+ for(const pin of el("pins").children){
+  const index=Number(pin.dataset.stop);
+  const [x,y]=points[index];
+  const [dx,dy]=moves[index]||[0,0];
+  if(dx||dy)line([[x,y],[x+dx,y+dy]],"#647b9c",1);
+  pin.style.left=(x+dx)+"px";
+  pin.style.top=(y+dy)+"px";
+  pin.dataset.label=index===day.outside?"side":labelsAbove.includes(index)?"up":"down";
+ }
+}
+
+function updateSelection(index){
+ const stop=days[activeDay].stops[index];
+ el("placeName").textContent=stop.name;
+ el("placeTime").textContent=stop.time;
+ el("placeLink").href=placeMap(stop.query);
+ for(const pin of el("pins").children){
+  pin.setAttribute("aria-pressed",String(Number(pin.dataset.stop)===index));
+ }
+ for(const [i,item] of Array.from(el("timeline").children).entries()){
+  item.classList.toggle("is-active",i===index);
+  item.querySelector("button").setAttribute("aria-pressed",String(i===index));
+ }
+}
+
+function renderDay(index){
+ activeDay=index;
+ const day=days[index];
+ tabs.forEach((tab,i)=>{
+  tab.setAttribute("aria-selected",String(i===index));
+  tab.tabIndex=i===index?0:-1;
+ });
+ el("day").setAttribute("aria-labelledby",tabs[index].id);
+ el("date").textContent=day.date;
+ el("title").textContent=day.title;
+ el("summary").textContent=day.summary;
+ el("note").textContent=day.note;
+ el("dashLabel").textContent=day.dashed;
+ el("dashLabel").parentElement.hidden=!day.dashed;
+ el("airportStrip").hidden=day.outside===undefined;
+ if(day.outside!==undefined){
+  el("airportText").textContent=index===0?"타오위안 공항 → 메인역 · 시내 지도 밖":"메인역 A1 → 타오위안 공항 · 시내 지도 밖";
+  el("airportLink").href=day.stops[day.outside].extra[1];
+ }
+ el("route").href=day.route;
+ el("route").textContent=["시먼딩 → 101 지도 ↗","택시투어 지도 ↗","첫 MRT 구간 ↗","오전 도보 지도 ↗"][index];
+ el("pins").replaceChildren();
+ el("timeline").replaceChildren();
+ day.stops.forEach((stop,i)=>{
+  const marker=document.createElement("button");
+  marker.type="button";marker.className="pin";marker.dataset.stop=i;
+  marker.dataset.lodging=String(Boolean(stop.lodging));
+  marker.setAttribute("aria-label",(i+1)+"번 "+stop.name+" 선택");
+  const pinNumber=document.createElement("b");
+  pinNumber.textContent=stop.lodging?"숙소":i+1;pinNumber.setAttribute("aria-hidden","true");
+  const pinLabel=document.createElement("span");pinLabel.textContent=stop.short;
+  pinLabel.setAttribute("aria-hidden","true");
+  marker.append(pinNumber,pinLabel);
+  marker.onclick=event=>{
+   updateSelection(i);
+   if(event.detail && matchMedia("(max-width: 770px)").matches){
+    el("stop-"+i).scrollIntoView({block:"start"});
+   }
+  };
+  if(i!==day.outside)el("pins").append(marker);
+
+  const row=document.createElement("li");
+  const dot=document.createElement("button");
+  dot.type="button";dot.className="dot";dot.textContent=i+1;
+  dot.setAttribute("aria-label",stop.name+" 지도에서 표시");
+  if(stop.lodging){
+   dot.textContent="숙소";
+   dot.classList.add("lodging-dot");
+  }
+  dot.onclick=event=>{
+   updateSelection(i);
+   if(event.detail && matchMedia("(max-width: 770px)").matches){
+    el("map").scrollIntoView({block:"nearest"});
+   }
+  };
+  const item=document.createElement("div");item.className="item";
+  const time=document.createElement("p");time.className="time";time.textContent=stop.time;
+  const title=document.createElement("h3");title.textContent=stop.name;
+  const desc=document.createElement("p");desc.textContent=stop.description;
+  item.append(time,title,desc);
+  if(stop.extra){
+   const link=document.createElement("a");
+   link.textContent=stop.extra[0]+" ↗";link.href=stop.extra[1];link.target="_blank";link.rel="noopener";
+   item.append(link);
+  }
+  if(index===0&&i===day.outside){
+   const cashLink=document.createElement("a");
+   cashLink.textContent="터미널별 ATM 위치 ↓";cashLink.href="#cash";
+   cashLink.style.marginLeft="12px";
+   item.append(cashLink);
+  }
+  const meals=mealsByDay[index][i];
+  if(meals){
+   const group=document.createElement("div");
+   group.className="stop-meals";
+   for(const [when,name,menu,wait,query,source,action] of meals){
+    const meal=document.createElement("div");
+    meal.className="meal";
+    const heading=document.createElement("h4");
+    const label=document.createElement("span");
+    label.textContent=when;
+    heading.append(label,name);
+    const description=document.createElement("p");
+    description.textContent=menu;
+    const timing=document.createElement("p");
+    timing.className="meal-meta";
+    timing.textContent=wait;
+    meal.append(heading,description,timing);
+    const links=document.createElement("div");
+    links.className="meal-links";
+    for(const [text,url] of [["식당 지도",query&&placeMap(query)],["참고 출처",source],action||[]]){
+     if(!url)continue;
+     const link=document.createElement("a");
+     link.textContent=text+" ↗";
+     link.href=url;
+     link.target="_blank";
+     link.rel="noopener";
+     links.append(link);
+    }
+    if(links.children.length)meal.append(links);
+    group.append(meal);
+   }
+   item.append(group);
+  }
+  row.id="stop-"+i;
+  row.append(dot,item);el("timeline").append(row);
+ });
+ updateSelection(day.main[0]);
+ drawMap();
+}
+
+el("hotelLink").href=placeMap(hotel.query);
+tabs.forEach((tab,index)=>{
+ tab.onclick=()=>renderDay(index);
+ tab.onkeydown=event=>{
+  const targets={ArrowLeft:(index+3)%4,ArrowRight:(index+1)%4,Home:0,End:3};
+  if(!(event.key in targets))return;
+  event.preventDefault();
+  const next=targets[event.key];
+  renderDay(next);tabs[next].focus();
+ };
+});
+new ResizeObserver(drawMap).observe(el("map"));
+renderDay(0);
+loadStreetMap();
+</script>
+</body>
+</html>
